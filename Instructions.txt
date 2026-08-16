@@ -94,3 +94,11 @@ Highlight missing information.
 Explain which regulations apply and why.
 
 Output: structured compliance report + risk score + explanation, ready for human review.
+
+
+
+
+
+Latest : Write a code to upload documents from start up page of this application i,e- index.cshtml  to below s3 buckets via IAm users
+s3 bucket name- dossierevaluation IAM user - visualstudio ( as this bucket is only accessed via this user and rest all public access is blocked) IAM User Access Key-AKIAUQ3HNQCEAYTUNFCF ARN is "arn:aws:iam::311065149576:user/visualstudio"
+AWS account ID- 311065149576 AWS account name-arindrajit Region- United States ( us-east-1)
