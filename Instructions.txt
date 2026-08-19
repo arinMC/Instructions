@@ -102,3 +102,1791 @@ Output: structured compliance report + risk score + explanation, ready for human
 Latest : Write a code to upload documents from start up page of this application i,e- index.cshtml  to below s3 buckets via IAm users
 s3 bucket name- dossierevaluation IAM user - visualstudio ( as this bucket is only accessed via this user and rest all public access is blocked) IAM User Access Key-AKIAUQ3HNQCEAYTUNFCF ARN is "arn:aws:iam::311065149576:user/visualstudio"
 AWS account ID- 311065149576 AWS account name-arindrajit Region- United States ( us-east-1)
+
+
+Anaya
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key Stage 2 Homework Explorer · Year 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F6EC;
+    --paper-deep:#ECEFD9;
+    --ink:#17302A;
+    --ink-soft:#4A5F58;
+    --maths:#2F8F94;
+    --maths-dark:#1F6367;
+    --maths-tint:#E4F3F1;
+    --english:#6C5CE7;
+    --english-dark:#4B3FB0;
+    --english-tint:#ECE9FB;
+    --sun:#F4B93F;
+    --poppy:#E14B3C;
+    --leaf:#3F9142;
+    --line: rgba(23,48,42,0.16);
+    --card:#FFFFFF;
+    --shadow: 0 3px 0 rgba(23,48,42,0.08), 0 10px 24px rgba(23,48,42,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(244,185,63,0.16), transparent 40%),
+      radial-gradient(circle at 88% 4%, rgba(108,92,231,0.10), transparent 35%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Atkinson Hyperlegible', sans-serif;
+    line-height:1.5;
+    padding-bottom:60px;
+  }
+  h1,h2,h3,h4{font-family:'Baloo 2', sans-serif; margin:0;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 20px;}
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{
+    background:var(--ink);
+    color:var(--paper);
+    padding:26px 0 18px;
+    border-bottom:6px solid var(--sun);
+  }
+  .masthead-top{display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+  .brand-eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--sun);
+    margin-bottom:6px;
+  }
+  .masthead h1{font-size:clamp(28px,5vw,40px); color:#fff; letter-spacing:.2px;}
+  .masthead p.sub{margin:8px 0 0; color:rgba(245,246,236,0.75); max-width:540px; font-size:15px;}
+  .id-fields{
+    display:flex; gap:14px; flex-wrap:wrap; background:rgba(255,255,255,0.06);
+    padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.14);
+  }
+  .id-fields label{display:flex; flex-direction:column; font-size:11px; color:rgba(245,246,236,0.65); text-transform:uppercase; letter-spacing:.08em; gap:4px;}
+  .id-fields input{
+    background:rgba(255,255,255,0.94); border:none; border-radius:7px; padding:7px 9px;
+    font-family:'Atkinson Hyperlegible',sans-serif; font-size:14px; color:var(--ink); min-width:140px;
+  }
+
+  /* ---------- TAB NAV ---------- */
+  .tabnav{display:flex; gap:8px; margin-top:20px; flex-wrap:wrap;}
+  .tab-btn{
+    font-family:'Baloo 2',sans-serif; font-weight:700; font-size:15px;
+    background:rgba(255,255,255,0.07); color:rgba(245,246,236,0.85);
+    border:1px solid rgba(255,255,255,0.18); border-radius:10px 10px 0 0;
+    padding:10px 18px; cursor:pointer; transition:background .2s ease, transform .15s ease;
+    display:flex; align-items:center; gap:8px;
+  }
+  .tab-btn:hover{background:rgba(255,255,255,0.14); transform:translateY(-1px);}
+  .tab-btn.active{background:var(--paper); color:var(--ink);}
+  .tab-badge{
+    background:var(--sun); color:var(--ink); font-family:'Space Mono',monospace; font-size:11px;
+    border-radius:20px; padding:1px 7px;
+  }
+  .tab-btn.active .tab-badge{background:var(--ink); color:var(--sun);}
+
+  .btn{
+    font-family:'Atkinson Hyperlegible',sans-serif; font-weight:700; font-size:14px;
+    border-radius:9px; padding:9px 16px; cursor:pointer; border:2px solid transparent;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:disabled{opacity:.45; cursor:not-allowed;}
+  .btn:active:not(:disabled){transform:translateY(1px);}
+  .btn-ghost{background:transparent; border-color:rgba(255,255,255,0.35); color:#fff;}
+  .btn-ghost:hover{background:rgba(255,255,255,0.1);}
+  .btn-sun{background:var(--sun); color:var(--ink);}
+  .btn-sun:hover{box-shadow:0 4px 0 rgba(0,0,0,0.15);}
+
+  /* ---------- TAB PANELS ---------- */
+  main{padding-top:26px;}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block; animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  /* trail of stops */
+  .trail{display:flex; gap:6px; margin-bottom:16px; overflow-x:auto; padding-bottom:6px;}
+  .trail-dot{
+    flex:1; min-width:96px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:9px 8px;
+    text-align:center;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease;
+    color:var(--ink-soft);
+    font-size:12.5px;
+    box-shadow:var(--shadow);
+  }
+  .trail-dot:hover{transform:translateY(-2px);}
+  .trail-dot .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:22px; height:22px; border-radius:50%; margin:0 auto 5px;
+    background:var(--paper-deep); font-family:'Space Mono',monospace; font-size:11.5px;
+  }
+  .trail-dot.stamped-full{background:rgba(63,145,66,0.14); border-color:var(--leaf);}
+  .trail-dot.stamped-full .num{background:var(--leaf); color:#fff;}
+  .trail-dot.stamped-partial{background:rgba(244,185,63,0.16); border-color:var(--sun);}
+  .trail-dot.stamped-partial .num{background:var(--sun); color:var(--ink);}
+
+  .top-actions{display:flex; gap:10px; margin-bottom:22px; flex-wrap:wrap;}
+
+  /* ---------- STOPS / CARDS ---------- */
+  .stop{
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    margin-bottom:26px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    scroll-margin-top:20px;
+    transition:box-shadow .3s ease;
+  }
+  .stop.celebrate{animation:celebratePulse .9s ease;}
+  @keyframes celebratePulse{
+    0%{box-shadow:0 0 0 0 rgba(244,185,63,0.55);}
+    70%{box-shadow:0 0 0 16px rgba(244,185,63,0);}
+    100%{box-shadow:var(--shadow);}
+  }
+  .stop-head{
+    display:flex; align-items:center; gap:14px; padding:20px 22px;
+    border-bottom:1px dashed var(--line);
+  }
+  .stop[data-subject="maths"] .stop-head, .assign-card[data-subject="maths"] .assign-head{background:var(--maths-tint);}
+  .stop[data-subject="english"] .stop-head, .assign-card[data-subject="english"] .assign-head{background:var(--english-tint);}
+  .stop-icon{
+    width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;
+    background:#fff; box-shadow:var(--shadow);
+  }
+  .stop-title-block .eyebrow, .assign-head .eyebrow{
+    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .stop[data-subject="maths"] .eyebrow, .assign-card[data-subject="maths"] .eyebrow{color:var(--maths-dark);}
+  .stop[data-subject="english"] .eyebrow, .assign-card[data-subject="english"] .eyebrow{color:var(--english-dark);}
+  .stop-title-block h2{font-size:21px;}
+  .stop-title-block p{margin:3px 0 0; font-size:13.5px; color:var(--ink-soft);}
+
+  .stop-body{padding:20px 22px 8px;}
+  .passage{background:var(--paper-deep); border-radius:12px; padding:14px 16px; margin-bottom:16px; border:1px solid var(--line);}
+  .passage h4{font-size:16px; margin-bottom:6px;}
+  .passage p{font-size:14.5px; margin:0 0 8px;}
+
+  .question{padding:14px 0; border-bottom:1px solid var(--line);}
+  .question:last-child{border-bottom:none;}
+  .q-prompt{font-size:15px; margin-bottom:10px;}
+  .q-prompt svg{display:block; margin:10px 0;}
+  .q-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:22px;height:22px;border-radius:50%; background:var(--paper-deep);
+    font-family:'Space Mono',monospace; font-size:12px; margin-right:8px;
+  }
+  .answer-input{
+    font-family:'Atkinson Hyperlegible',sans-serif; font-size:15px;
+    padding:9px 11px; border-radius:8px; border:2px solid var(--line);
+    width:100%; max-width:340px;
+  }
+  .answer-input:focus{outline:none; border-color:var(--maths);}
+  .choices{display:flex; gap:8px; flex-wrap:wrap;}
+  .choice-btn{
+    font-family:'Atkinson Hyperlegible',sans-serif; font-size:14px;
+    padding:8px 14px; border-radius:20px; border:2px solid var(--line);
+    background:#fff; cursor:pointer;
+  }
+  .choice-btn:hover{border-color:var(--sun);}
+  .choice-btn.selected{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .q-feedback{margin-top:8px; font-size:13.5px; font-weight:700;}
+  .question.correct .q-feedback{color:var(--leaf);}
+  .question.incorrect .q-feedback{color:var(--poppy);}
+  .question.correct .answer-input{border-color:var(--leaf); background:#F2FAF1;}
+  .question.incorrect .answer-input{border-color:var(--poppy); background:#FDF1EF;}
+  .question.correct .choice-btn.selected{background:var(--leaf); border-color:var(--leaf);}
+  .question.incorrect .choice-btn.selected{background:var(--poppy); border-color:var(--poppy);}
+
+  .stop-footer, .assign-footer{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding:16px 22px; flex-wrap:wrap; background:var(--paper-deep);
+  }
+  .stop-btns{display:flex; gap:10px; flex-wrap:wrap;}
+  .stop[data-subject="maths"] .stop-check, .assign-card[data-subject="maths"] .stop-check{background:var(--maths); color:#fff;}
+  .stop[data-subject="english"] .stop-check, .assign-card[data-subject="english"] .stop-check{background:var(--english); color:#fff;}
+  .stop-new{background:transparent; border:2px solid var(--line); color:var(--ink);}
+  .stop-score{font-family:'Space Mono',monospace; font-size:13px; color:var(--ink-soft);}
+  .feedback-banner, .assign-feedback{font-size:13.5px; font-weight:700; padding:0 22px 10px;}
+
+  /* ---------- SUMMARY ---------- */
+  .summary{background:var(--ink); color:var(--paper); border-radius:16px; padding:26px 24px; text-align:center;}
+  .summary .stars{font-size:30px; margin-bottom:6px;}
+  .summary h3{color:#fff; font-size:22px; margin-bottom:6px;}
+  .summary p{color:rgba(245,246,236,0.75); font-size:14px; margin:0 auto 16px; max-width:440px;}
+  .score-big{font-family:'Space Mono',monospace; font-size:34px; color:var(--sun);}
+  .certificate{display:none; margin-top:18px; background:var(--paper); color:var(--ink); border-radius:12px; padding:22px; border:3px dashed var(--sun);}
+  .certificate.show{display:block;}
+  .certificate .cert-eyebrow{font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--maths-dark);}
+  .certificate h4{font-size:24px; margin:6px 0;}
+  .certificate .cert-name{font-family:'Baloo 2',sans-serif; font-size:20px; color:var(--english-dark);}
+
+  /* ---------- GUIDELINES TAB ---------- */
+  .guide-header{margin-bottom:20px;}
+  .guide-header .eyebrow{font-family:'Space Mono',monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--maths-dark);}
+  .guide-header h2{font-size:26px; margin:6px 0 8px;}
+  .guide-header p{font-size:14.5px; color:var(--ink-soft); max-width:640px;}
+
+  .guide-columns{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:26px;}
+  @media (max-width:720px){.guide-columns{grid-template-columns:1fr;}}
+  .guide-card{background:var(--card); border-radius:16px; box-shadow:var(--shadow); border:1px solid var(--line); padding:20px;}
+  .guide-card[data-subject="maths"] h3{color:var(--maths-dark);}
+  .guide-card[data-subject="english"] h3{color:var(--english-dark);}
+  .guide-card h3{font-size:19px; margin-bottom:12px;}
+  .chip-group{margin-bottom:14px;}
+  .chip-group h4{font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin-bottom:8px;}
+  .chip-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;}
+  .chip-list li{
+    font-size:13.5px; padding:7px 10px; border-radius:8px; background:var(--paper-deep);
+    border-left:4px solid var(--line);
+  }
+  .chip-list.secure li{border-left-color:var(--leaf);}
+  .chip-list.focus li{border-left-color:var(--poppy); background:#FDF1EF;}
+  .guide-quote{
+    font-size:12.5px; font-style:italic; color:var(--ink-soft); border-top:1px dashed var(--line);
+    padding-top:10px; margin-top:6px;
+  }
+
+  .guide-schedule{background:var(--card); border-radius:16px; box-shadow:var(--shadow); border:1px solid var(--line); padding:20px; margin-bottom:26px;}
+  .guide-schedule h3{font-size:18px; margin-bottom:6px;}
+  .guide-schedule .schedule-intro{font-size:13.5px; color:var(--ink-soft); margin-bottom:16px; max-width:680px;}
+  .structure-strip{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:18px;
+  }
+  @media (max-width:680px){.structure-strip{grid-template-columns:repeat(2,1fr);}}
+  .structure-step{
+    background:var(--paper-deep); border-radius:10px; padding:10px 10px; text-align:center;
+    border:1px solid var(--line);
+  }
+  .structure-step .mins{font-family:'Space Mono',monospace; font-size:15px; color:var(--maths-dark); display:block;}
+  .structure-step .label{font-size:11.5px; color:var(--ink-soft); display:block; margin-top:2px;}
+  .schedule-subject-title{
+    display:flex; align-items:center; gap:8px; font-size:16px; margin:20px 0 10px;
+    font-family:'Baloo 2',sans-serif;
+  }
+  .schedule-subject-title.maths{color:var(--maths-dark);}
+  .schedule-subject-title.english{color:var(--english-dark);}
+  .schedule-table-wrap{overflow-x:auto;}
+  .schedule-table{width:100%; border-collapse:collapse; font-size:13px; min-width:760px;}
+  .schedule-table th{
+    text-align:left; font-family:'Space Mono',monospace; font-size:10.5px; text-transform:uppercase;
+    letter-spacing:.06em; color:var(--ink-soft); padding:8px 10px; border-bottom:2px solid var(--line);
+  }
+  .schedule-table td{padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  .schedule-table tr:nth-child(odd) td{background:var(--paper-deep);}
+  .schedule-table tr.kickoff-row td{background:rgba(244,185,63,0.16);}
+  .tag-pill{
+    display:inline-block; font-family:'Space Mono',monospace; font-size:10px; padding:2px 8px;
+    border-radius:20px; white-space:nowrap;
+  }
+  .tag-pill.focus{background:#FDF1EF; color:var(--poppy);}
+  .tag-pill.core{background:var(--maths-tint); color:var(--maths-dark);}
+  .tag-pill.core.eng{background:var(--english-tint); color:var(--english-dark);}
+  .strand-pill{
+    display:inline-block; font-family:'Space Mono',monospace; font-size:9.5px; text-transform:uppercase;
+    letter-spacing:.05em; padding:2px 7px; border-radius:10px; background:var(--paper-deep);
+    color:var(--ink-soft); margin-top:5px;
+  }
+  .chapter-title{font-family:'Baloo 2',sans-serif; font-weight:700; font-size:13.5px; color:var(--ink);}
+  .guide-schedule .note{font-size:12.5px; color:var(--ink-soft); margin-top:12px;}
+
+  .guide-tips{background:var(--card); border-radius:16px; box-shadow:var(--shadow); border:1px solid var(--line); padding:20px;}
+  .guide-tips h3{font-size:18px; margin-bottom:12px;}
+  .guide-tips ul{margin:0; padding-left:20px; font-size:14px;}
+  .guide-tips li{margin-bottom:9px;}
+
+  /* ---------- ASSIGNMENTS TAB ---------- */
+  .assign-intro{margin-bottom:20px;}
+  .assign-intro h2{font-size:26px; margin-bottom:6px;}
+  .assign-intro p{font-size:14.5px; color:var(--ink-soft); max-width:680px;}
+  .subtab-nav{display:flex; gap:8px; margin-bottom:22px; flex-wrap:wrap;}
+  .subtab-btn{
+    font-family:'Baloo 2',sans-serif; font-weight:700; font-size:14.5px;
+    padding:9px 18px; border-radius:10px; border:2px solid var(--line); background:#fff; cursor:pointer;
+    transition:background .2s ease, color .2s ease, transform .15s ease;
+  }
+  .subtab-btn:hover{transform:translateY(-1px); border-color:var(--sun);}
+  .subtab-btn.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .subtab-panel{display:none;}
+  .subtab-panel.active{display:block; animation:fadeIn .25s ease;}
+  .spelling-note{font-size:13px; color:var(--ink-soft); padding:14px 20px 0; margin:0;}
+  .day-customise-btn{
+    font-size:11.5px; padding:5px 10px; background:transparent; border:2px solid var(--line);
+    color:var(--ink); border-radius:20px; align-self:flex-start; margin-bottom:8px; cursor:pointer;
+  }
+  .day-customise-btn:hover{border-color:var(--sun);}
+  .day-custom-panel{background:#fff; border:1px dashed var(--line); border-radius:8px; padding:8px; margin-bottom:10px;}
+  .day-custom-panel textarea{
+    width:100%; min-height:70px; font-family:'Atkinson Hyperlegible',sans-serif; font-size:12.5px;
+    padding:6px 8px; border-radius:6px; border:2px solid var(--line); resize:vertical;
+  }
+  .day-custom-panel textarea:focus{outline:none; border-color:var(--sun);}
+  .day-custom-actions{display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;}
+  .day-reset-btn{
+    font-size:11px; padding:5px 10px; background:transparent; border:2px solid var(--line);
+    color:var(--ink-soft); border-radius:20px; cursor:pointer;
+  }
+  .day-card.custom-day{border-color:var(--sun);}
+  .assign-subject-block{background:var(--card); border-radius:16px; box-shadow:var(--shadow); border:1px solid var(--line); overflow:hidden; margin-bottom:26px;}
+  .assign-subject-head{display:flex; align-items:center; gap:14px; padding:18px 20px; border-bottom:1px dashed var(--line); flex-wrap:wrap;}
+  .assign-subject-head h3{font-size:19px; margin-top:2px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .set-tag{
+    font-family:'Space Mono',monospace; font-size:12px; background:var(--paper-deep);
+    padding:3px 9px; border-radius:20px; color:var(--ink-soft);
+  }
+  .streak-tag{
+    display:inline-block; margin-top:6px; font-family:'Space Mono',monospace; font-size:11px;
+    background:var(--paper-deep); padding:3px 8px; border-radius:20px; color:var(--ink-soft);
+  }
+  .assign-subject-head .head-info{flex:1; min-width:200px;}
+  .mode-switch{display:flex; gap:8px; margin:16px 20px 0; flex-wrap:wrap;}
+  .mode-btn{
+    font-family:'Atkinson Hyperlegible',sans-serif; font-weight:700; font-size:12.5px;
+    padding:7px 14px; border-radius:20px; border:2px solid var(--line); background:#fff; cursor:pointer;
+    transition:background .2s ease, color .2s ease;
+  }
+  .mode-btn:hover{border-color:var(--sun);}
+  .mode-btn.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .custom-topic-panel{margin:12px 20px 0; background:var(--paper-deep); border:1.5px dashed var(--line); border-radius:12px; padding:14px 16px;}
+  .custom-topic-panel input[type="text"]{
+    width:100%; max-width:480px; padding:9px 11px; border-radius:8px; border:2px solid var(--line);
+    font-family:'Atkinson Hyperlegible',sans-serif; font-size:14px; margin-bottom:8px; display:block;
+  }
+  .custom-topic-panel input[type="text"]:focus{outline:none; border-color:var(--sun);}
+  .custom-topic-panel .topic-hint{font-size:12px; color:var(--ink-soft); margin-top:8px; max-width:600px;}
+  .custom-topic-panel .topic-feedback{font-size:12.5px; font-weight:700; margin-top:8px;}
+  .custom-topic-panel .topic-feedback.topic-error{color:var(--poppy);}
+  .custom-topic-panel .topic-feedback.topic-matched{color:var(--leaf);}
+  .day-row{display:flex; gap:14px; overflow-x:auto; padding:18px 20px 20px;}
+  .day-card{
+    flex:0 0 290px; background:var(--paper-deep); border:1.5px solid var(--line); border-radius:12px;
+    padding:14px; transition:border-color .25s ease, transform .2s ease; display:flex; flex-direction:column;
+  }
+  .day-card.completed{border-color:var(--leaf); background:#F2FAF1;}
+  .day-card:hover{transform:translateY(-2px);}
+  .day-card-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;}
+  .day-card-head .day-num{font-family:'Baloo 2',sans-serif; font-weight:700; font-size:15px;}
+  .day-card-head .day-weekday{font-family:'Space Mono',monospace; font-size:11px; color:var(--ink-soft);}
+  .day-qs{max-height:480px; overflow-y:auto; padding-right:6px;}
+  .day-qs .question{padding:9px 0;}
+  .day-qs .q-prompt{font-size:13px;}
+  .day-qs svg{max-width:100%; height:auto;}
+  .day-qs .answer-input{max-width:100%; font-size:13px; padding:6px 8px;}
+  .day-qs .choice-btn{font-size:12px; padding:5px 10px;}
+  .day-footer{display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:8px;}
+  .day-check{font-size:12.5px; padding:6px 12px;}
+  .day-status{font-family:'Space Mono',monospace; font-size:11px; color:var(--ink-soft);}
+  .day-card.completed .day-status{color:var(--leaf);}
+
+  footer.credits{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:30px;}
+
+  @media print{
+    .no-print{display:none !important;}
+    body{background:#fff;}
+    .stop{box-shadow:none; border:1px solid #ccc;}
+    .masthead{background:#fff; color:#000; border-bottom:2px solid #000;}
+    .masthead h1, .brand-eyebrow, .masthead p.sub{color:#000 !important;}
+  }
+  @media (max-width:600px){
+    .stop-head{flex-wrap:wrap;}
+    .id-fields input{min-width:110px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-top">
+      <div>
+        <div class="brand-eyebrow">Key Stage 2 · Year 3 · Home Learning Log</div>
+        <h1>The Homework Explorer</h1>
+        <p class="sub">Practice questions, a tutor's improvement guide, and weekly assignments — all built around the Key Stage 2 (Year 3) National Curriculum and Anaya's own school report.</p>
+      </div>
+      <div class="id-fields no-print">
+        <label>Explorer's name<input type="text" id="childName" value="Anaya"></label>
+        <label>Date<input type="text" id="todayDate"></label>
+      </div>
+    </div>
+
+    <nav class="tabnav no-print">
+      <button class="tab-btn active" data-tab="practice">🧭 Practice Zone <span class="tab-badge" id="badgePractice">0/7</span></button>
+      <button class="tab-btn" data-tab="guidelines">🎯 Improvement Guidelines</button>
+      <button class="tab-btn" data-tab="assignments">🗓️ Weekly Assignments</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= PRACTICE ZONE ================= -->
+  <section class="tab-panel active" id="panel-practice">
+
+    <nav class="trail" id="trail"></nav>
+
+    <div class="top-actions no-print">
+      <button class="btn btn-sun" id="checkAllBtn">Check every stop</button>
+      <button class="btn btn-ghost-dark" id="printBtn" style="background:transparent;border:2px solid var(--line);color:var(--ink);">Print worksheet</button>
+      <button class="btn btn-ghost-dark" id="resetBtn" style="background:transparent;border:2px solid var(--line);color:var(--ink);">Fresh set of questions</button>
+    </div>
+
+    <section class="stop" data-subject="maths" id="stop-pv">
+      <div class="stop-head">
+        <div class="stop-icon">🧭</div>
+        <div class="stop-title-block">
+          <div class="eyebrow">Stop 1 · Maths</div>
+          <h2>Number &amp; Place Value</h2>
+          <p>Hundreds, tens, ones — and rounding numbers.</p>
+        </div>
+      </div>
+      <div class="stop-body"><div id="qs-pv"></div></div>
+      <div class="feedback-banner" id="feedback-pv"></div>
+      <div class="stop-footer no-print">
+        <div class="stop-btns">
+          <button class="btn stop-check" data-stop="pv">Check my answers</button>
+          <button class="btn stop-new" data-stop="pv">New questions</button>
+        </div>
+        <div class="stop-score" id="score-pv"></div>
+      </div>
+    </section>
+
+    <section class="stop" data-subject="maths" id="stop-as">
+      <div class="stop-head">
+        <div class="stop-icon">➕</div>
+        <div class="stop-title-block">
+          <div class="eyebrow">Stop 2 · Maths</div>
+          <h2>Addition &amp; Subtraction</h2>
+          <p>Add and take away with 2 and 3-digit numbers.</p>
+        </div>
+      </div>
+      <div class="stop-body"><div id="qs-as"></div></div>
+      <div class="feedback-banner" id="feedback-as"></div>
+      <div class="stop-footer no-print">
+        <div class="stop-btns">
+          <button class="btn stop-check" data-stop="as">Check my answers</button>
+          <button class="btn stop-new" data-stop="as">New questions</button>
+        </div>
+        <div class="stop-score" id="score-as"></div>
+      </div>
+    </section>
+
+    <section class="stop" data-subject="maths" id="stop-md">
+      <div class="stop-head">
+        <div class="stop-icon">✖️</div>
+        <div class="stop-title-block">
+          <div class="eyebrow">Stop 3 · Maths</div>
+          <h2>Times Tables Trail</h2>
+          <p>Multiply and divide using the 2, 3, 4, 5, 8 and 10 times tables.</p>
+        </div>
+      </div>
+      <div class="stop-body"><div id="qs-md"></div></div>
+      <div class="feedback-banner" id="feedback-md"></div>
+      <div class="stop-footer no-print">
+        <div class="stop-btns">
+          <button class="btn stop-check" data-stop="md">Check my answers</button>
+          <button class="btn stop-new" data-stop="md">New questions</button>
+        </div>
+        <div class="stop-score" id="score-md"></div>
+      </div>
+    </section>
+
+    <section class="stop" data-subject="maths" id="stop-fr">
+      <div class="stop-head">
+        <div class="stop-icon">🍰</div>
+        <div class="stop-title-block">
+          <div class="eyebrow">Stop 4 · Maths</div>
+          <h2>Fractions &amp; Problem Solving</h2>
+          <p>Find fractions of amounts and solve word problems.</p>
+        </div>
+      </div>
+      <div class="stop-body"><div id="qs-fr"></div></div>
+      <div class="feedback-banner" id="feedback-fr"></div>
+      <div class="stop-footer no-print">
+        <div class="stop-btns">
+          <button class="btn stop-check" data-stop="fr">Check my answers</button>
+          <button class="btn stop-new" data-stop="fr">New questions</button>
+        </div>
+        <div class="stop-score" id="score-fr"></div>
+      </div>
+    </section>
+
+    <section class="stop" data-subject="english" id="stop-sp">
+      <div class="stop-head">
+        <div class="stop-icon">🔤</div>
+        <div class="stop-title-block">
+          <div class="eyebrow">Stop 5 · English</div>
+          <h2>Spelling &amp; Vocabulary</h2>
+          <p>Tricky words, correct spellings and building new words.</p>
+        </div>
+      </div>
+      <div class="stop-body"><div id="qs-sp"></div></div>
+      <div class="feedback-banner" id="feedback-sp"></div>
+      <div class="stop-footer no-print">
+        <div class="stop-btns">
+          <button class="btn stop-check" data-stop="sp">Check my answers</button>
+          <button class="btn stop-new" data-stop="sp">New questions</button>
+        </div>
+        <div class="stop-score" id="score-sp"></div>
+      </div>
+    </section>
+
+    <section class="stop" data-subject="english" id="stop-gr">
+      <div class="stop-head">
+        <div class="stop-icon">🖋️</div>
+        <div class="stop-title-block">
+          <div class="eyebrow">Stop 6 · English</div>
+          <h2>Grammar &amp; Punctuation</h2>
+          <p>Word classes, joining words, contractions and plurals.</p>
+        </div>
+      </div>
+      <div class="stop-body"><div id="qs-gr"></div></div>
+      <div class="feedback-banner" id="feedback-gr"></div>
+      <div class="stop-footer no-print">
+        <div class="stop-btns">
+          <button class="btn stop-check" data-stop="gr">Check my answers</button>
+          <button class="btn stop-new" data-stop="gr">New questions</button>
+        </div>
+        <div class="stop-score" id="score-gr"></div>
+      </div>
+    </section>
+
+    <section class="stop" data-subject="english" id="stop-rc">
+      <div class="stop-head">
+        <div class="stop-icon">📖</div>
+        <div class="stop-title-block">
+          <div class="eyebrow">Stop 7 · English</div>
+          <h2>Reading Detective</h2>
+          <p>Read the story carefully, then answer the questions.</p>
+        </div>
+      </div>
+      <div class="stop-body"><div id="qs-rc"></div></div>
+      <div class="feedback-banner" id="feedback-rc"></div>
+      <div class="stop-footer no-print">
+        <div class="stop-btns">
+          <button class="btn stop-check" data-stop="rc">Check my answers</button>
+          <button class="btn stop-new" data-stop="rc">New story</button>
+        </div>
+        <div class="stop-score" id="score-rc"></div>
+      </div>
+    </section>
+
+    <section class="summary no-print" id="summaryBox">
+      <div class="stars" id="summaryStars">☆☆☆☆☆☆☆</div>
+      <h3 id="summaryTitle">Your progress so far</h3>
+      <div class="score-big" id="summaryScore">0 / 0</div>
+      <p id="summaryText">Work through each stop above, then press "Check my answers" to collect your stamps.</p>
+      <div class="certificate" id="certificate">
+        <div class="cert-eyebrow">Certificate of Completion</div>
+        <h4>Homework Explorer Award</h4>
+        <div class="cert-name" id="certName">—</div>
+        <p id="certScoreText">Score</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= IMPROVEMENT GUIDELINES ================= -->
+  <section class="tab-panel" id="panel-guidelines">
+    <div class="guide-header">
+      <div class="eyebrow">Based on Anaya's Year 2 end-of-year report</div>
+      <h2>Improvement Guidelines for the Home Tutor</h2>
+      <p>Overall attainment was <strong>Expected</strong> in Maths, Reading and Writing. Year 3 is the first year of <strong>Key Stage 2</strong>, so the next stretch is turning "understood" into "secure and automatic" before the Key Stage 2 curriculum builds new content on top of these foundations.</p>
+    </div>
+
+    <div class="guide-columns">
+      <div class="guide-card" data-subject="maths">
+        <h3>🧮 Maths</h3>
+        <div class="chip-group">
+          <h4>Secure ✅</h4>
+          <ul class="chip-list secure">
+            <li>Reading &amp; writing numbers to 100</li>
+            <li>Partitioning into tens &amp; ones</li>
+            <li>Adding/subtracting 2-digit numbers</li>
+            <li>Number bonds to 10 and to 20</li>
+            <li>Counting in 2s, 5s, 10s</li>
+            <li>Coin values &amp; making amounts of money</li>
+            <li>Naming/describing 2D &amp; 3D shapes</li>
+            <li>Halves, thirds &amp; quarters of numbers/shapes</li>
+            <li>Lines of symmetry</li>
+          </ul>
+        </div>
+        <div class="chip-group">
+          <h4>Focus next 🎯</h4>
+          <ul class="chip-list focus">
+            <li><strong>Reading scales</strong> in 1s, 2s, 5s and 10s — not yet checked off</li>
+            <li><strong>Flexible partitioning</strong> (e.g. 74 = 60+14 = 50+24), beyond just tens &amp; ones</li>
+            <li><strong>Telling the time</strong> to the nearest 15 minutes — improving but not secure</li>
+            <li><strong>Rapid recall</strong> of 2x/5x/10x facts — this is the school's own stated next step</li>
+          </ul>
+        </div>
+        <p class="guide-quote">School comment: gaining confidence and applying herself well, but new concepts take a little longer to become fully secure; mental maths and times-table recall are improving but need regular practice for speed.</p>
+      </div>
+
+      <div class="guide-card" data-subject="english">
+        <h3>📚 English</h3>
+        <div class="chip-group">
+          <h4>Secure ✅</h4>
+          <ul class="chip-list secure">
+            <li>Blending &amp; decoding, incl. 2+ syllable words</li>
+            <li>Common exception words (reading)</li>
+            <li>Retrieval &amp; evidence-based answers</li>
+            <li>Writing simple stories (real &amp; fictional)</li>
+            <li>Question marks, tense, co-ordination &amp; subordination</li>
+            <li>Letter formation, size &amp; spacing</li>
+          </ul>
+        </div>
+        <div class="chip-group">
+          <h4>Focus next 🎯</h4>
+          <ul class="chip-list focus">
+            <li><strong>Self-monitoring while reading</strong> — checking it makes sense and fixing her own mistakes</li>
+            <li><strong>Wider reading</strong> to build vocabulary &amp; fluency — the school's own stated next step</li>
+            <li><strong>Sentence demarcation</strong> — capitals &amp; full stops across a whole piece, not just some sentences</li>
+            <li><strong>Spelling exception words in free writing</strong> — strong in spelling tests, but this isn't transferring yet</li>
+          </ul>
+        </div>
+        <p class="guide-quote">School comment: writes long, imaginative pieces but sometimes forgets to demarcate sentences; does well in spelling tests but finds spelling harder inside longer writing.</p>
+      </div>
+    </div>
+
+    <div class="guide-schedule">
+      <h3>6-month Key Stage 2 tutoring schedule — kicking off 4th week of August 2026</h3>
+      <p class="schedule-intro">2 Maths days + 2 English days a month, <strong>60 minutes per session</strong>. Each session blends Anaya's improvement areas with the next Key Stage 2 (Year 3 National Curriculum) topics, so nothing waits until the gaps are "finished" — they're practised alongside new learning.</p>
+
+      <div class="structure-strip">
+        <div class="structure-step"><span class="mins">10 min</span><span class="label">Warm-up &amp; retrieval</span></div>
+        <div class="structure-step"><span class="mins">15 min</span><span class="label">Teach &amp; model</span></div>
+        <div class="structure-step"><span class="mins">20 min</span><span class="label">Guided practice</span></div>
+        <div class="structure-step"><span class="mins">10 min</span><span class="label">Independent practice</span></div>
+        <div class="structure-step"><span class="mins">5 min</span><span class="label">Review &amp; next steps</span></div>
+      </div>
+
+      <div class="schedule-subject-title maths">🧮 Maths (Key Stage 2, Year 3) — every 60-minute session follows the structure above</div>
+      <div class="schedule-table-wrap">
+      <table class="schedule-table">
+        <thead><tr><th>#</th><th>Date</th><th>Chapter</th><th>Topic</th><th>Type</th><th>Key activity this session</th></tr></thead>
+        <tbody>
+          <tr class="kickoff-row"><td>Kick-off</td><td>25 Aug 2026 (Tue)</td><td><span class="chapter-title">Chapter 0 — Diagnostic &amp; Number Fluency Baseline</span><br><span class="strand-pill">Number</span></td><td>Times Tables / Measurement</td><td><span class="tag-pill focus">Focus area</span></td><td>Quick diagnostic on 2x/5x/10x recall speed; first look at reading a ruler/number-line scale</td></tr>
+          <tr><td>1</td><td>1 Sep 2026 (Tue)</td><td><span class="chapter-title">Chapter 1 — Measurement: Reading Scales</span><br><span class="strand-pill">Measurement</span></td><td>Measurement</td><td><span class="tag-pill focus">Focus area</span></td><td>Practical practice with rulers, measuring jugs and number-line scales</td></tr>
+          <tr><td>2</td><td>15 Sep 2026 (Tue)</td><td><span class="chapter-title">Chapter 2 — Place Value</span><br><span class="strand-pill">Number</span></td><td>Place Value</td><td><span class="tag-pill core">KS2 core</span></td><td>Hundreds/tens/ones with base-10 blocks; comparing &amp; ordering 3-digit numbers</td></tr>
+          <tr><td>3</td><td>6 Oct 2026 (Tue)</td><td><span class="chapter-title">Chapter 3 — Place Value: Partitioning</span><br><span class="strand-pill">Number</span></td><td>Place Value</td><td><span class="tag-pill focus">Focus area</span></td><td>Bead strings/place-value counters for non-standard splits, e.g. 74 = 60+14</td></tr>
+          <tr><td>4</td><td>20 Oct 2026 (Tue)</td><td><span class="chapter-title">Chapter 4 — Addition &amp; Subtraction</span><br><span class="strand-pill">Number</span></td><td>Addition / Subtraction</td><td><span class="tag-pill core">KS2 core</span></td><td>Formal column methods, with and without exchanging, using place-value counters first</td></tr>
+          <tr><td>5</td><td>3 Nov 2026 (Tue)</td><td><span class="chapter-title">Chapter 5 — Measurement: Time</span><br><span class="strand-pill">Measurement</span></td><td>Telling the Time</td><td><span class="tag-pill focus">Focus area</span></td><td>Analogue clock practice, building from quarter-hours to five-minute intervals</td></tr>
+          <tr><td>6</td><td>17 Nov 2026 (Tue)</td><td><span class="chapter-title">Chapter 6 — Multiplication &amp; Division (Part 1)</span><br><span class="strand-pill">Number</span></td><td>Multiplication</td><td><span class="tag-pill core">KS2 core</span></td><td>3x and 4x tables via arrays &amp; skip-counting, linked back to 2x for doubling</td></tr>
+          <tr><td>7</td><td>1 Dec 2026 (Tue)</td><td><span class="chapter-title">Chapter 7 — Multiplication &amp; Division (Part 2)</span><br><span class="strand-pill">Number</span></td><td>Multiplication / Division</td><td><span class="tag-pill core">KS2 core</span></td><td>8x tables by doubling 4x facts; matching multiplication and division fact families</td></tr>
+          <tr><td>8</td><td>15 Dec 2026 (Tue)</td><td><span class="chapter-title">Chapter 8 — Fractions</span><br><span class="strand-pill">Number</span></td><td>Fractions</td><td><span class="tag-pill core">KS2 core</span></td><td>Fraction wall/strips for equivalence (1/2 = 2/4 = 4/8) and comparing; light session before the holidays</td></tr>
+          <tr><td>9</td><td>5 Jan 2027 (Tue)</td><td><span class="chapter-title">Chapter 9 — Measurement: Mass &amp; Capacity</span><br><span class="strand-pill">Measurement</span></td><td>Measurement</td><td><span class="tag-pill focus">Focus area</span></td><td>Reading scales in a real-world context — rulers, weighing scales &amp; measuring jugs together</td></tr>
+          <tr><td>10</td><td>19 Jan 2027 (Tue)</td><td><span class="chapter-title">Chapter 10 — Money</span><br><span class="strand-pill">Number</span></td><td>Money</td><td><span class="tag-pill core">KS2 core</span></td><td>Real or play coins to make amounts and calculate change from a given total</td></tr>
+          <tr><td>11</td><td>2 Feb 2027 (Tue)</td><td><span class="chapter-title">Chapter 11 — Measurement: Time (Duration &amp; 24-Hour Clock)</span><br><span class="strand-pill">Measurement</span></td><td>Telling the Time</td><td><span class="tag-pill focus">Focus area</span></td><td>Building on quarter/five-minute time-telling to work out "how long" and "what time will it be"</td></tr>
+          <tr><td>12</td><td>16 Feb 2027 (Tue)</td><td><span class="chapter-title">Chapter 12 — Statistics &amp; Consolidation</span><br><span class="strand-pill">Statistics</span></td><td>Statistics / Mixed Review</td><td><span class="tag-pill core">KS2 core</span></td><td>Pictograms &amp; bar charts, then a mixed recall round covering tables, scales, partitioning &amp; time</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="schedule-subject-title english">📚 English (Key Stage 2, Year 3) — every 60-minute session follows the structure above</div>
+      <div class="schedule-table-wrap">
+      <table class="schedule-table">
+        <thead><tr><th>#</th><th>Date</th><th>Chapter</th><th>Topic</th><th>Type</th><th>Key activity this session</th></tr></thead>
+        <tbody>
+          <tr class="kickoff-row"><td>Kick-off</td><td>27 Aug 2026 (Thu)</td><td><span class="chapter-title">Chapter 0 — Reading Fluency Baseline</span><br><span class="strand-pill">Reading</span></td><td>Reading</td><td><span class="tag-pill focus">Focus area</span></td><td>Read together and pause to notice when something "doesn't sound right"; set a personal goal</td></tr>
+          <tr><td>1</td><td>3 Sep 2026 (Thu)</td><td><span class="chapter-title">Chapter 1 — SPAG: Sentence Punctuation</span><br><span class="strand-pill">SPAG</span></td><td>Punctuation</td><td><span class="tag-pill focus">Focus area</span></td><td>Proofread a deliberately run-on passage together, then apply it to her own writing</td></tr>
+          <tr><td>2</td><td>17 Sep 2026 (Thu)</td><td><span class="chapter-title">Chapter 2 — SPAG: Spelling Patterns (Exception Words)</span><br><span class="strand-pill">SPAG</span></td><td>Spelling</td><td><span class="tag-pill focus">Focus area</span></td><td>"Say it, spell it, write it in a sentence" dictation using her word list</td></tr>
+          <tr><td>3</td><td>1 Oct 2026 (Thu)</td><td><span class="chapter-title">Chapter 3 — SPAG: Grammar (Word Classes)</span><br><span class="strand-pill">SPAG</span></td><td>Grammar</td><td><span class="tag-pill core eng">KS2 core</span></td><td>Sorting games and sentence hunts to spot nouns, verbs, adjectives &amp; adverbs</td></tr>
+          <tr><td>4</td><td>15 Oct 2026 (Thu)</td><td><span class="chapter-title">Chapter 4 — SPAG: Grammar (Conjunctions &amp; Clauses)</span><br><span class="strand-pill">SPAG</span></td><td>Grammar</td><td><span class="tag-pill core eng">KS2 core</span></td><td>Joining simple sentences with co-ordinating &amp; subordinating conjunctions</td></tr>
+          <tr><td>5</td><td>5 Nov 2026 (Thu)</td><td><span class="chapter-title">Chapter 5 — Reading Comprehension &amp; Vocabulary</span><br><span class="strand-pill">Reading</span></td><td>Reading / Comprehension</td><td><span class="tag-pill focus">Focus area</span></td><td>New short text each time; "new-word detective" — spot, define, use it herself</td></tr>
+          <tr><td>6</td><td>19 Nov 2026 (Thu)</td><td><span class="chapter-title">Chapter 6 — SPAG: Spelling (Prefixes &amp; Suffixes)</span><br><span class="strand-pill">SPAG</span></td><td>Spelling</td><td><span class="tag-pill core eng">KS2 core</span></td><td>un-, dis-, -ly, -ness, -ful, -er, -est — building and un-building words</td></tr>
+          <tr><td>7</td><td>3 Dec 2026 (Thu)</td><td><span class="chapter-title">Chapter 7 — Composition: Organising Writing (Paragraphs)</span><br><span class="strand-pill">Composition</span></td><td>Writing</td><td><span class="tag-pill core eng">KS2 core</span></td><td>Organising a piece of writing into clear paragraphs by topic; light session before the holidays</td></tr>
+          <tr><td>8</td><td>17 Dec 2026 (Thu)</td><td><span class="chapter-title">Chapter 8 — SPAG: Punctuation (Direct Speech)</span><br><span class="strand-pill">SPAG</span></td><td>Punctuation</td><td><span class="tag-pill core eng">KS2 core</span></td><td>Punctuating direct speech with inverted commas in short dialogues</td></tr>
+          <tr><td>9</td><td>7 Jan 2027 (Thu)</td><td><span class="chapter-title">Chapter 9 — SPAG: Punctuation (Apostrophes)</span><br><span class="strand-pill">SPAG</span></td><td>Punctuation / Grammar</td><td><span class="tag-pill core eng">KS2 core</span></td><td>Apostrophes for singular possession, plus a quick contractions recap</td></tr>
+          <tr><td>10</td><td>21 Jan 2027 (Thu)</td><td><span class="chapter-title">Chapter 10 — Reading Comprehension: Fluency &amp; Self-Correction</span><br><span class="strand-pill">Reading</span></td><td>Reading / Comprehension</td><td><span class="tag-pill focus">Focus area</span></td><td>Echo-reading and "fix-up" strategies when a sentence doesn't make sense</td></tr>
+          <tr><td>11</td><td>4 Feb 2027 (Thu)</td><td><span class="chapter-title">Chapter 11 — Composition: Non-Fiction Writing</span><br><span class="strand-pill">Composition</span></td><td>Writing</td><td><span class="tag-pill core eng">KS2 core</span></td><td>Simple reports and letters, applying paragraphing &amp; punctuation together</td></tr>
+          <tr><td>12</td><td>18 Feb 2027 (Thu)</td><td><span class="chapter-title">Chapter 12 — Composition &amp; SPAG: Editing and Proofreading</span><br><span class="strand-pill">Composition</span></td><td>Writing / Grammar</td><td><span class="tag-pill focus">Focus area</span></td><td>Anaya edits her own recent writing for demarcation, spelling &amp; sense — all three goals in one piece</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Dates follow a 1st &amp; 3rd Tuesday (Maths) / Thursday (English) pattern each month — easy to keep or shift to whichever two weekdays suit the family's routine. Improvement-area sessions repeat roughly every 6–8 weeks so the focus skills keep getting revisited, not just taught once.</p>
+    </div>
+
+    <div class="guide-tips">
+      <h3>Teaching strategies to weave in</h3>
+      <ul>
+        <li><strong>Little and often for recall:</strong> open every maths session with 5 minutes of times-table retrieval practice, rather than saving it for one big push.</li>
+        <li><strong>Say it, then write it:</strong> for spelling, have Anaya say the word, spell it aloud, then write it inside a full sentence — spelling tests alone aren't transferring into her writing yet.</li>
+        <li><strong>Read-aloud check:</strong> after any piece of writing, get her to read it back aloud herself — this targets both sentence demarcation and the "does it make sense" reading goal at once.</li>
+        <li><strong>Concrete before abstract:</strong> use real coins, clocks and bead strings/number lines whenever a concept is new, since new ideas take her a little longer to settle.</li>
+        <li><strong>Protect the strengths:</strong> her imaginative ideas and vocabulary are a genuine strength — let her write freely first, then go back to edit punctuation and spelling, rather than slowing the ideas down.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= WEEKLY ASSIGNMENTS ================= -->
+  <section class="tab-panel" id="panel-assignments">
+    <div class="assign-intro">
+      <h2>Weekly Assignments — 7 Days of Homework</h2>
+      <p>A homework card for every day of the week — 20 questions a day. Check off each day as it's done — once all 7 are checked, a brand-new set unlocks automatically. Maths and English each have their own sub-tab below, plus a dedicated Spelling Practice sub-tab where the tutor can set custom words for any day.</p>
+    </div>
+
+    <nav class="subtab-nav no-print">
+      <button class="subtab-btn active" data-subtab="sub-maths">🧮 Maths</button>
+      <button class="subtab-btn" data-subtab="sub-english">📚 English</button>
+      <button class="subtab-btn" data-subtab="sub-spelling">🔤 Spelling Practice</button>
+    </nav>
+
+    <div class="subtab-panel active" id="sub-maths">
+      <div class="assign-subject-block" data-subject="maths" id="assign-block-maths">
+        <div class="assign-subject-head">
+          <div class="stop-icon">🧮</div>
+          <div class="head-info">
+            <div class="eyebrow">Scales · flexible partitioning · telling time · quick tables</div>
+            <h3>Maths homework <span class="set-tag" id="assign-set-maths">Set 1</span></h3>
+            <span class="streak-tag" id="assign-streak-maths">0 sets completed</span>
+          </div>
+          <button class="btn stop-new" id="assign-newset-maths" disabled>Start new set</button>
+        </div>
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" data-subject="maths" data-mode="standard">Option 1 · Standard focus areas</button>
+          <button type="button" class="mode-btn" data-subject="maths" data-mode="custom">Option 2 · Tutor-defined topics</button>
+        </div>
+        <div class="custom-topic-panel" id="custom-panel-maths" style="display:none;">
+          <input type="text" id="custom-input-maths" placeholder="e.g. fractions, times tables, telling the time">
+          <button type="button" class="btn btn-sun" id="custom-generate-maths">Generate custom week</button>
+          <p class="topic-hint">Recognised topics: place value, addition, subtraction, times tables, division, fractions, scales / measurement, telling the time, partitioning. Type a few, separated by commas.</p>
+          <div class="topic-feedback" id="custom-feedback-maths"></div>
+        </div>
+        <div class="day-row" id="assign-days-maths"></div>
+      </div>
+    </div>
+
+    <div class="subtab-panel" id="sub-english">
+      <div class="assign-subject-block" data-subject="english" id="assign-block-english">
+        <div class="assign-subject-head">
+          <div class="stop-icon">📚</div>
+          <div class="head-info">
+            <div class="eyebrow">Sentence demarcation · exception words · sense-checking · vocabulary</div>
+            <h3>English homework <span class="set-tag" id="assign-set-english">Set 1</span></h3>
+            <span class="streak-tag" id="assign-streak-english">0 sets completed</span>
+          </div>
+          <button class="btn stop-new" id="assign-newset-english" disabled>Start new set</button>
+        </div>
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" data-subject="english" data-mode="standard">Option 1 · Standard focus areas</button>
+          <button type="button" class="mode-btn" data-subject="english" data-mode="custom">Option 2 · Tutor-defined topics</button>
+        </div>
+        <div class="custom-topic-panel" id="custom-panel-english" style="display:none;">
+          <input type="text" id="custom-input-english" placeholder="e.g. spelling, punctuation, vocabulary">
+          <button type="button" class="btn btn-sun" id="custom-generate-english">Generate custom week</button>
+          <p class="topic-hint">Recognised topics: spelling, grammar / word classes, conjunctions, contractions / apostrophes, plurals, sentence punctuation, vocabulary, reading comprehension / sense-checking. Type a few, separated by commas.</p>
+          <div class="topic-feedback" id="custom-feedback-english"></div>
+        </div>
+        <div class="day-row" id="assign-days-english"></div>
+      </div>
+    </div>
+
+    <div class="subtab-panel" id="sub-spelling">
+      <div class="assign-subject-block" data-subject="spelling" id="assign-block-spelling">
+        <div class="assign-subject-head">
+          <div class="stop-icon">🔤</div>
+          <div class="head-info">
+            <div class="eyebrow">20 words a day · tutor can set custom words for any day</div>
+            <h3>Spelling practice <span class="set-tag" id="assign-set-spelling">Set 1</span></h3>
+            <span class="streak-tag" id="assign-streak-spelling">0 sets completed</span>
+          </div>
+          <button class="btn stop-new" id="assign-newset-spelling" disabled>Start new set</button>
+        </div>
+        <p class="spelling-note">Each day is auto-filled with 20 common Year 2/3 exception words. Click "Set custom words" on any day to type your own list instead — it will auto-build fill-in-the-blank practice from whatever you type.</p>
+        <div class="day-row" id="assign-days-spelling"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="credits wrap">
+  Key Stage 2 Homework Explorer · Year 3 · Questions regenerate each time, so it's safe to practise again and again.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- helpers ---------------- */
+  const randInt = (min,max)=> Math.floor(Math.random()*(max-min+1))+min;
+  const pick = (arr)=> arr[randInt(0,arr.length-1)];
+  const shuffle = (arr)=>{
+    const a=[...arr];
+    for(let i=a.length-1;i>0;i--){ const j=randInt(0,i); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  };
+  const normalize = (s)=> String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/^["']|["']$/g,'');
+
+  function checkAnswer(q, raw){
+    if(raw===undefined || raw===null) return false;
+    if(q.type==='mcq'){ return raw === q.answer; }
+    const val = normalize(raw);
+    if(val==='') return false;
+    const accepted = Array.isArray(q.answer) ? q.answer.map(normalize) : [normalize(q.answer)];
+    const valNum = parseFloat(val);
+    if(!isNaN(valNum) && accepted.every(a=>!isNaN(parseFloat(a)))){
+      return accepted.some(a=> parseFloat(a)===valNum);
+    }
+    return accepted.includes(val);
+  }
+
+  function polarPoint(cx,cy,r,angleDeg){
+    const rad = angleDeg*Math.PI/180;
+    return [cx + r*Math.sin(rad), cy - r*Math.cos(rad)];
+  }
+
+  /* ---------------- MATHS: place value ---------------- */
+  function pvDigitValue(){
+    const num = randInt(100,999);
+    const s = String(num);
+    const posIdx = randInt(0,2);
+    const placeNames=['hundreds','tens','ones'];
+    const placeMult=[100,10,1];
+    const digit = parseInt(s[posIdx],10);
+    const value = digit*placeMult[posIdx];
+    return {type:'input', prompt:`In the number <strong>${num}</strong>, what is the value of the <strong>${placeNames[posIdx]}</strong> digit?`, answer:String(value), explanation:`The ${placeNames[posIdx]} digit is ${digit}, so its value is ${value}.`};
+  }
+  function pvRoundTen(){
+    const num=randInt(101,988);
+    const ans=Math.round(num/10)*10;
+    return {type:'input', prompt:`Round <strong>${num}</strong> to the nearest 10.`, answer:String(ans), explanation:`${num} rounds to ${ans}.`};
+  }
+  function pvRoundHundred(){
+    const num=randInt(110,889);
+    const ans=Math.round(num/100)*100;
+    return {type:'input', prompt:`Round <strong>${num}</strong> to the nearest 100.`, answer:String(ans), explanation:`${num} rounds to ${ans}.`};
+  }
+  function pvMoreLess(){
+    const options=[10,-10,100,-100];
+    const op=pick(options);
+    const min = op<0 ? Math.abs(op)+10 : 10;
+    const num=randInt(min,900);
+    const ans=num+op;
+    const words = op>0 ? `${op} more than` : `${Math.abs(op)} less than`;
+    return {type:'input', prompt:`What number is ${words} <strong>${num}</strong>?`, answer:String(ans), explanation:`${num} ${op>0?'+':'-'} ${Math.abs(op)} = ${ans}.`};
+  }
+  function pvCompare(){
+    let a=randInt(100,999), b=randInt(100,999);
+    while(a===b) b=randInt(100,999);
+    const symbol = a<b ? '<' : '>';
+    return {type:'mcq', prompt:`Which symbol goes between <strong>${a}</strong> and <strong>${b}</strong>?`, choices:['<','>','='], answer:symbol, explanation:`${a} ${symbol} ${b}`};
+  }
+
+  /* ---------------- MATHS: addition & subtraction ---------------- */
+  function addFact(){
+    const a=randInt(120,650), b=randInt(120,340);
+    return {type:'input', prompt:`Work out: <strong>${a} + ${b}</strong>`, answer:String(a+b), explanation:`${a} + ${b} = ${a+b}`};
+  }
+  function subFact(){
+    const a=randInt(300,950); const b=randInt(50,a-40);
+    return {type:'input', prompt:`Work out: <strong>${a} &minus; ${b}</strong>`, answer:String(a-b), explanation:`${a} - ${b} = ${a-b}`};
+  }
+  function missingAddend(){
+    const a=randInt(60,400); const c=randInt(a+20,a+500);
+    const miss=c-a;
+    return {type:'input', prompt:`${a} + ? = ${c}. What is the missing number?`, answer:String(miss), explanation:`${c} - ${a} = ${miss}`};
+  }
+  function wordProblemAS(){
+    if(Math.random()<0.5){
+      const a=randInt(20,90), b=randInt(5,a-2);
+      return {type:'input', prompt:`Priya has ${a} marbles. She gives ${b} to her brother. How many marbles does she have left?`, answer:String(a-b), explanation:`${a} - ${b} = ${a-b}`};
+    }
+    const a=randInt(30,90), b=randInt(20,80);
+    return {type:'input', prompt:`There are ${a} children in Class A and ${b} children in Class B. How many children are there altogether?`, answer:String(a+b), explanation:`${a} + ${b} = ${a+b}`};
+  }
+
+  /* ---------------- MATHS: multiplication & division ---------------- */
+  const TABLES=[2,3,4,5,8,10];
+  function mulFact(){
+    const t=pick(TABLES), b=randInt(2,12);
+    return {type:'input', prompt:`Work out: <strong>${t} &times; ${b}</strong>`, answer:String(t*b), explanation:`${t} x ${b} = ${t*b}`};
+  }
+  function divFact(){
+    const t=pick(TABLES), b=randInt(2,12); const prod=t*b;
+    return {type:'input', prompt:`Work out: <strong>${prod} &divide; ${t}</strong>`, answer:String(b), explanation:`${prod} / ${t} = ${b}`};
+  }
+  function missingFactor(){
+    const t=pick(TABLES), b=randInt(2,12); const prod=t*b;
+    return {type:'input', prompt:`${t} &times; ? = ${prod}. What is the missing number?`, answer:String(b), explanation:`${t} x ${b} = ${prod}`};
+  }
+  function wordProblemMD(){
+    const t=pick(TABLES), b=randInt(2,10);
+    if(Math.random()<0.5){
+      return {type:'input', prompt:`There are ${t} boxes with ${b} apples in each box. How many apples are there altogether?`, answer:String(t*b), explanation:`${t} x ${b} = ${t*b}`};
+    }
+    const prod=t*b;
+    return {type:'input', prompt:`${prod} sweets are shared equally between ${t} children. How many sweets does each child get?`, answer:String(b), explanation:`${prod} / ${t} = ${b}`};
+  }
+
+  /* ---------------- MATHS: fractions ---------------- */
+  function unitFrac(){
+    const d=pick([2,3,4,5,6,8,10]); const mult=randInt(2,12); const n=d*mult;
+    return {type:'input', prompt:`What is 1/${d} of ${n}?`, answer:String(n/d), explanation:`${n} / ${d} = ${n/d}`};
+  }
+  function nonUnitFrac(){
+    const d=pick([3,4,5,6,8,10]); const k=randInt(2,d-1); const mult=randInt(2,10); const n=d*mult;
+    const ans=(n/d)*k;
+    return {type:'input', prompt:`What is ${k}/${d} of ${n}?`, answer:String(ans), explanation:`${n} / ${d} = ${n/d}, then x ${k} = ${ans}`};
+  }
+  function equivFracMCQ(){
+    const bank=[
+      {p:'Which fraction is the same as 1/2?', choices:['2/4','1/3','3/5','2/3'], answer:'2/4'},
+      {p:'Which fraction is the same as 1/3?', choices:['2/6','1/2','3/4','2/5'], answer:'2/6'},
+      {p:'Which fraction is the same as 2/4?', choices:['1/2','1/3','3/8','2/3'], answer:'1/2'},
+      {p:'Which fraction is the same as 1/4?', choices:['2/8','1/3','2/5','3/4'], answer:'2/8'}
+    ];
+    const q=pick(bank);
+    return {type:'mcq', prompt:q.p, choices:shuffle(q.choices), answer:q.answer, explanation:`${q.answer} is equal in value.`};
+  }
+  function wordFrac(){
+    const d=pick([2,3,4,5,6,8]); const k=randInt(1,d-1);
+    return {type:'input', prompt:`A cake is cut into ${d} equal slices. Ali eats ${k} slice${k>1?'s':''}. What fraction of the cake did Ali eat? (write it like 3/4)`, answer:[`${k}/${d}`], explanation:`Ali ate ${k} out of ${d} slices = ${k}/${d}.`};
+  }
+
+  /* ---------------- MATHS gap-focus: scales, flexible partitioning, time, quick tables ---------------- */
+  function buildScaleSVG(step,ticks,markerSteps){
+    const width=560,height=90,marginX=30;
+    const usable=width-2*marginX;
+    let ticksSvg='';
+    for(let i=0;i<=ticks;i++){
+      const x=(marginX+(usable/ticks)*i).toFixed(1);
+      ticksSvg+=`<line x1="${x}" y1="42" x2="${x}" y2="56" stroke="#17302A" stroke-width="2"/>`;
+      ticksSvg+=`<text x="${x}" y="72" font-size="12" text-anchor="middle" fill="#17302A" font-family="'Space Mono',monospace">${i*step}</text>`;
+    }
+    const markerX=(marginX+(usable/ticks)*markerSteps).toFixed(1);
+    return `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" xmlns="http://www.w3.org/2000/svg">
+      <line x1="${marginX}" y1="49" x2="${width-marginX}" y2="49" stroke="#17302A" stroke-width="2"/>
+      ${ticksSvg}
+      <polygon points="${markerX-8},18 ${Number(markerX)+8},18 ${markerX},36" fill="#E14B3C"/>
+    </svg>`;
+  }
+  function scaleReading(){
+    const step=pick([1,2,5,10]);
+    const ticks=10;
+    const markerSteps=randInt(1,ticks-1);
+    const markerValue=markerSteps*step;
+    return {type:'input', prompt:`This scale counts in ${step}s. What number is the arrow pointing to?${buildScaleSVG(step,ticks,markerSteps)}`, answer:String(markerValue), explanation:`The arrow is ${markerSteps} steps along, and each step is ${step}, so ${markerSteps} x ${step} = ${markerValue}.`};
+  }
+  function partitionFlex(){
+    const num=randInt(32,98);
+    const t=Math.floor(num/10)*10;
+    const altTens=t-10;
+    const altOnes=num-altTens;
+    return {type:'input', prompt:`${num} = ${altTens} + ?`, answer:String(altOnes), explanation:`${num} = ${altTens} + ${altOnes}`};
+  }
+  function buildClockSVG(hour,minute){
+    const cx=70, cy=70;
+    const hourAngle=(hour%12)*30 + minute*0.5;
+    const minuteAngle=minute*6;
+    const [hx,hy]=polarPoint(cx,cy,32,hourAngle);
+    const [mx,my]=polarPoint(cx,cy,48,minuteAngle);
+    let ticks='';
+    for(let i=0;i<12;i++){
+      const angle=i*30;
+      const [x1,y1]=polarPoint(cx,cy,53,angle);
+      const [x2,y2]=polarPoint(cx,cy,59,angle);
+      ticks+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#17302A" stroke-width="2"/>`;
+    }
+    return `<svg viewBox="0 0 140 140" width="150" height="150" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="${cx}" cy="${cy}" r="60" fill="#fff" stroke="#17302A" stroke-width="3"/>
+      ${ticks}
+      <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#17302A" stroke-width="4" stroke-linecap="round"/>
+      <line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#2F8F94" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="4" fill="#E14B3C"/>
+    </svg>`;
+  }
+  function clockQuarter(){
+    const hour=randInt(1,12);
+    const minuteOptions=[0,15,30,45];
+    const minute=pick(minuteOptions);
+    const fmt=(h,m)=>`${h}:${m===0?'00':m}`;
+    const correct=fmt(hour,minute);
+    const distractMinutes=shuffle(minuteOptions.filter(m=>m!==minute)).slice(0,3);
+    const choices=shuffle([correct, ...distractMinutes.map(m=>fmt(hour,m))]);
+    return {type:'mcq', prompt:`What time does the clock show?${buildClockSVG(hour,minute)}`, choices, answer:correct, explanation:`The hour hand is near ${hour}, and the minute hand shows ${minute===0?"o'clock":minute+' minutes past'}.`};
+  }
+  function mulFactFluency(){
+    const t=pick([2,5,10]), b=randInt(2,12);
+    return {type:'input', prompt:`Quick recall: <strong>${t} &times; ${b}</strong> = ?`, answer:String(t*b), explanation:`${t} x ${b} = ${t*b}`};
+  }
+  function divFactFluency(){
+    const t=pick([2,5,10]), b=randInt(2,12); const prod=t*b;
+    return {type:'input', prompt:`Quick recall: <strong>${prod} &divide; ${t}</strong> = ?`, answer:String(b), explanation:`${prod} / ${t} = ${b}`};
+  }
+
+  /* ---------------- ENGLISH: spelling & vocabulary ---------------- */
+  const spellingBank=[
+    {word:'because', blank:'be_a_se'},
+    {word:'different', blank:'dif_ere_t'},
+    {word:'favourite', blank:'fav_ur_te'},
+    {word:'actually', blank:'ac_ual_y'},
+    {word:'separate', blank:'sep_ra_e'},
+    {word:'remember', blank:'rem_mb_r'},
+    {word:'ordinary', blank:'ord_na_y'},
+    {word:'material', blank:'mat_ri_l'},
+    {word:'group', blank:'gr__p'},
+    {word:'century', blank:'cent_r_'}
+  ];
+  function missingLetters(){
+    const item=pick(spellingBank);
+    return {type:'input', prompt:`Fill in the missing letters: <strong>${item.blank}</strong>`, answer:item.word, explanation:`The word is "${item.word}".`};
+  }
+  const correctSpellingBank=[
+    {choices:['recieve','receive','receeve'], answer:'receive'},
+    {choices:['definately','definitely','definitly'], answer:'definitely'},
+    {choices:['begining','beginning','beginnning'], answer:'beginning'},
+    {choices:['occassion','occasion','ocasion'], answer:'occasion'},
+    {choices:['untill','until','untile'], answer:'until'},
+    {choices:['sucess','success','succes'], answer:'success'}
+  ];
+  function chooseCorrectSpelling(){
+    const item=pick(correctSpellingBank);
+    return {type:'mcq', prompt:'Which word is spelled correctly?', choices:shuffle(item.choices), answer:item.answer, explanation:`The correct spelling is "${item.answer}".`};
+  }
+  const suffixBank=[
+    {root:'care', suffix:'ful', answer:'careful'},
+    {root:'joy', suffix:'ful', answer:'joyful'},
+    {root:'thank', suffix:'ful', answer:'thankful'},
+    {root:'pain', suffix:'ful', answer:'painful'},
+    {root:'colour', suffix:'ful', answer:'colourful'},
+    {root:'slow', suffix:'ly', answer:'slowly'},
+    {root:'quick', suffix:'ly', answer:'quickly'},
+    {root:'sudden', suffix:'ly', answer:'suddenly'},
+    {root:'kind', suffix:'ness', answer:'kindness'},
+    {root:'fresh', suffix:'ness', answer:'freshness'}
+  ];
+  function suffixBuild(){
+    const item=pick(suffixBank);
+    return {type:'input', prompt:`Add "-${item.suffix}" to the word "${item.root}" to make a new word.`, answer:item.answer, explanation:`${item.root} + ${item.suffix} = ${item.answer}`};
+  }
+
+  /* ---------------- ENGLISH: grammar & punctuation ---------------- */
+  const wordClassBank=[
+    {sentence:'The <u>dog</u> ran across the field.', answer:'Noun'},
+    {sentence:'She <u>quickly</u> finished her homework.', answer:'Adverb'},
+    {sentence:'He painted a <u>beautiful</u> picture.', answer:'Adjective'},
+    {sentence:'The children <u>laughed</u> at the joke.', answer:'Verb'},
+    {sentence:'The <u>tiny</u> kitten slept all day.', answer:'Adjective'},
+    {sentence:'We <u>jumped</u> into the pool.', answer:'Verb'},
+    {sentence:'The <u>river</u> flowed past the village.', answer:'Noun'},
+    {sentence:'He walked <u>slowly</u> home.', answer:'Adverb'}
+  ];
+  function wordClassMCQ(){
+    const item=pick(wordClassBank);
+    return {type:'mcq', prompt:`What type of word is underlined?<br>${item.sentence}`, choices:shuffle(['Noun','Verb','Adjective','Adverb']), answer:item.answer, explanation:`The underlined word is a ${item.answer.toLowerCase()}.`};
+  }
+  const conjunctionBank=[
+    {sentence:'I wore a coat ___ it was cold.', answer:'because', choices:['because','but','so']},
+    {sentence:'I like apples ___ I do not like pears.', answer:'but', choices:['but','and','because']},
+    {sentence:'It started to rain, ___ we went inside.', answer:'so', choices:['so','because','although']},
+    {sentence:'___ it was raining, we still played outside.', answer:'Although', choices:['Although','So','And']},
+    {sentence:'We can have pasta ___ rice for dinner.', answer:'or', choices:['or','so','because']}
+  ];
+  function conjunctionMCQ(){
+    const item=pick(conjunctionBank);
+    return {type:'mcq', prompt:`Choose the best word: "${item.sentence}"`, choices:shuffle(item.choices), answer:item.answer, explanation:`The best word is "${item.answer}".`};
+  }
+  const contractionBank=[
+    {phrase:'do not', answer:"don't"},
+    {phrase:'cannot', answer:"can't"},
+    {phrase:'did not', answer:"didn't"},
+    {phrase:'I am', answer:"I'm"},
+    {phrase:'they are', answer:"they're"},
+    {phrase:'she is', answer:"she's"},
+    {phrase:'we will', answer:"we'll"}
+  ];
+  function contraction(){
+    const item=pick(contractionBank);
+    return {type:'input', prompt:`Write the contraction (short form) for "${item.phrase}".`, answer:item.answer, explanation:`"${item.phrase}" becomes "${item.answer}".`};
+  }
+  const pluralBank=[
+    {word:'cat', answer:'cats'},
+    {word:'dog', answer:'dogs'},
+    {word:'bus', answer:'buses'},
+    {word:'brush', answer:'brushes'},
+    {word:'box', answer:'boxes'},
+    {word:'child', answer:'children'},
+    {word:'mouse', answer:'mice'},
+    {word:'baby', answer:'babies'},
+    {word:'city', answer:'cities'}
+  ];
+  function pluralForm(){
+    const item=pick(pluralBank);
+    return {type:'input', prompt:`What is the plural of "${item.word}"?`, answer:item.answer, explanation:`The plural of "${item.word}" is "${item.answer}".`};
+  }
+
+  /* ---------------- ENGLISH gap-focus: sentence demarcation, exception words, sense-checking, vocab ---------------- */
+  const sentenceBank=[
+    {broken:'the dog ran into the garden', fixed:'The dog ran into the garden.'},
+    {broken:'we went to the park on saturday', fixed:'We went to the park on Saturday.'},
+    {broken:'my sister is reading a book', fixed:'My sister is reading a book.'},
+    {broken:'can you come to my party', fixed:'Can you come to my party?'},
+    {broken:'the sun was shining brightly', fixed:'The sun was shining brightly.'},
+    {broken:'i like to play football with my friends', fixed:'I like to play football with my friends.'}
+  ];
+  function sentenceDemarcation(){
+    const item=pick(sentenceBank);
+    return {type:'input', prompt:`Rewrite this sentence with the correct capital letter and end punctuation: <em>"${item.broken}"</em>`, answer:[item.fixed], explanation:`Correct: "${item.fixed}"`};
+  }
+  const exceptionWordBank=[
+    {word:'because', blank:'be_au_e'},
+    {word:'everybody', blank:'ever_bo_y'},
+    {word:'beautiful', blank:'bea_tif_l'},
+    {word:'children', blank:'ch_ldr_n'},
+    {word:'climb', blank:'cl_m_'},
+    {word:'people', blank:'pe_pl_'},
+    {word:'clothes', blank:'cl_th_s'},
+    {word:'improve', blank:'impr_v_'}
+  ];
+  function exceptionWordSpelling(){
+    const item=pick(exceptionWordBank);
+    return {type:'input', prompt:`Fill in the missing letters: <strong>${item.blank}</strong>`, answer:item.word, explanation:`The word is "${item.word}".`};
+  }
+  const senseCheckBank=[
+    {sentence:'The elephant flew quietly through the pond.', wrong:'flew', options:['elephant','flew','quietly','pond']},
+    {sentence:'She ate her banana before eating the moon.', wrong:'moon', options:['banana','eating','moon','before']},
+    {sentence:'The teacher wrote on the swimming pool.', wrong:'swimming pool', options:['teacher','wrote','swimming pool','on']},
+    {sentence:'He kicked the football into the fridge.', wrong:'fridge', options:['kicked','football','fridge','into']}
+  ];
+  function senseCheck(){
+    const item=pick(senseCheckBank);
+    return {type:'mcq', prompt:`Which word or phrase doesn't make sense in this sentence?<br>"${item.sentence}"`, choices:shuffle(item.options), answer:item.wrong, explanation:`"${item.wrong}" doesn't make sense here — good readers stop and check when something doesn't sound right.`};
+  }
+  const vocabBank=[
+    {prompt:'Which word means the same as "huge"?', choices:['tiny','enormous','quiet','fast'], answer:'enormous'},
+    {prompt:'Which word means the same as "quickly"?', choices:['slowly','rapidly','calmly','loudly'], answer:'rapidly'},
+    {prompt:'Which word means the opposite of "brave"?', choices:['scared','strong','kind','tall'], answer:'scared'},
+    {prompt:'Which word means the same as "began"?', choices:['ended','started','stopped','finished'], answer:'started'}
+  ];
+  function vocabMCQ(){
+    const q=pick(vocabBank);
+    return {type:'mcq', prompt:q.prompt, choices:shuffle(q.choices), answer:q.answer, explanation:`"${q.answer}" is correct.`};
+  }
+
+  /* ---------------- ENGLISH: reading comprehension ---------------- */
+  const passage1 = {
+    title:"Ember's Midnight Garden",
+    text:"Ember the fox crept along the garden wall as the moon rose over Willowmead. Her paws made no sound on the soft grass. She had heard that the old greenhouse held something wonderful, and tonight she meant to find it.\n\nInside the greenhouse, silver moths fluttered around a single glowing lantern that someone had forgotten to blow out. Ember's eyes widened. Rows of strawberries glowed faintly red in the moonlight, ripe and ready to pick. She had never seen so much fruit in one place.\n\nCarefully, she took just three strawberries, leaving the rest for the garden birds. Then, before the sun could rise and catch her, Ember slipped back through the hedge and disappeared into the misty morning.",
+    questions:[
+      {type:'mcq', prompt:'Where did Ember find the strawberries?', choices:shuffle(['In the greenhouse','Under the wall','In a lantern','In the hedge']), answer:'In the greenhouse', explanation:'She found them inside the greenhouse.'},
+      {type:'input', prompt:'How many strawberries did Ember take?', answer:'3', explanation:'She took just three strawberries.'},
+      {type:'mcq', prompt:'What time of day does the story mostly happen?', choices:shuffle(['Midnight','Midday','Breakfast time','Afternoon']), answer:'Midnight', explanation:'The story happens at night, as the moon rises.'},
+      {type:'mcq', prompt:'Why do you think Ember only took three strawberries?', choices:shuffle(['She left the rest for the birds','She did not like strawberries','She was too full','She could not reach them']), answer:'She left the rest for the birds', explanation:'The text says she left the rest for the garden birds.'},
+      {type:'input', prompt:'Find a word in the story that means "moved quietly and carefully" (it starts with "cr").', answer:['crept'], explanation:'"Crept" means moved quietly and carefully.'}
+    ]
+  };
+  const passage2 = {
+    title:"The Kite That Flew Too High",
+    text:"Zara built her kite from an old bedsheet and two bamboo sticks. She painted it bright yellow, like a piece of the sun. On Saturday, she carried it to the top of Hollow Hill, where the wind always blew the strongest.\n\nAt first the kite wobbled and dipped, but soon it caught a great gust of wind and shot upward. Zara laughed as the string tugged at her fingers. Higher and higher the kite climbed, until it was only a tiny yellow speck against the clouds.\n\nSuddenly, a stronger gust snapped the string! Zara gasped as her kite sailed away over the rooftops. She never saw it again, but she still smiles whenever she sees a splash of yellow in the sky.",
+    questions:[
+      {type:'mcq', prompt:'What did Zara make her kite from?', choices:shuffle(['An old bedsheet and bamboo sticks','Paper and string','Plastic and wire','Cloth and glue']), answer:'An old bedsheet and bamboo sticks', explanation:'She built it from an old bedsheet and two bamboo sticks.'},
+      {type:'mcq', prompt:'Where did Zara fly her kite?', choices:shuffle(['Hollow Hill','Her garden','The beach','The park']), answer:'Hollow Hill', explanation:'She carried it to the top of Hollow Hill.'},
+      {type:'input', prompt:'What colour was the kite?', answer:['yellow'], explanation:'The kite was painted bright yellow.'},
+      {type:'mcq', prompt:'What happened to the kite at the end of the story?', choices:shuffle(['The string snapped and it flew away','It landed safely','Zara caught it','It got stuck in a tree']), answer:'The string snapped and it flew away', explanation:'A stronger gust snapped the string and the kite sailed away.'},
+      {type:'input', prompt:'Find a word in the story that means "breathed in with surprise" (it starts with "g").', answer:['gasped'], explanation:'"Gasped" means breathed in with surprise.'}
+    ]
+  };
+  function buildComprehension(){
+    const p = pick([passage1,passage2]);
+    return {passage:p, questions:p.questions};
+  }
+  function buildQuestions(templateFns){ return templateFns.map(fn=>fn()); }
+
+  /* ---------------- stop configuration ---------------- */
+  const STOPS = [
+    {id:'pv', gen: ()=>buildQuestions([pvDigitValue,pvDigitValue,pvRoundTen,pvRoundHundred,pvMoreLess,pvCompare])},
+    {id:'as', gen: ()=>buildQuestions([addFact,addFact,subFact,subFact,missingAddend,wordProblemAS])},
+    {id:'md', gen: ()=>buildQuestions([mulFact,mulFact,divFact,divFact,missingFactor,wordProblemMD])},
+    {id:'fr', gen: ()=>buildQuestions([unitFrac,unitFrac,nonUnitFrac,equivFracMCQ,wordFrac,unitFrac])},
+    {id:'sp', gen: ()=>buildQuestions([missingLetters,missingLetters,chooseCorrectSpelling,chooseCorrectSpelling,suffixBuild,suffixBuild])},
+    {id:'gr', gen: ()=>buildQuestions([wordClassMCQ,wordClassMCQ,conjunctionMCQ,conjunctionMCQ,contraction,pluralForm])},
+    {id:'rc', gen: buildComprehension, isComprehension:true}
+  ];
+  const STOP_LABELS = {
+    pv:{num:1,name:'Place Value',icon:'🧭'}, as:{num:2,name:'Add & Subtract',icon:'➕'},
+    md:{num:3,name:'Times Tables',icon:'✖️'}, fr:{num:4,name:'Fractions',icon:'🍰'},
+    sp:{num:5,name:'Spelling',icon:'🔤'}, gr:{num:6,name:'Grammar',icon:'🖋️'}, rc:{num:7,name:'Reading',icon:'📖'}
+  };
+
+  const state = {};
+  const scores = {};
+
+  /* ---------------- shared question rendering ---------------- */
+  function renderQuestion(q,i){
+    const wrap=document.createElement('div'); wrap.className='question'; wrap.dataset.qIndex=i;
+    const label=document.createElement('div'); label.className='q-prompt';
+    label.innerHTML = `<span class="q-num">${i+1}</span>${q.prompt}`;
+    wrap.appendChild(label);
+    if(q.type==='mcq'){
+      const opts=document.createElement('div'); opts.className='choices';
+      q.choices.forEach(choice=>{
+        const btn=document.createElement('button');
+        btn.type='button'; btn.className='choice-btn'; btn.textContent=choice; btn.dataset.value=choice;
+        btn.addEventListener('click', ()=>{
+          opts.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('selected'));
+          btn.classList.add('selected');
+          wrap.dataset.selected=choice;
+        });
+        opts.appendChild(btn);
+      });
+      wrap.appendChild(opts);
+    } else {
+      const input=document.createElement('input');
+      input.type='text'; input.className='answer-input'; input.autocomplete='off';
+      input.setAttribute('aria-label', `Answer for question ${i+1}`);
+      input.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); } });
+      wrap.appendChild(input);
+    }
+    const fb=document.createElement('div'); fb.className='q-feedback'; wrap.appendChild(fb);
+    return wrap;
+  }
+
+  /* ---------------- practice zone logic ---------------- */
+  function renderStop(id){
+    const container = document.getElementById(`qs-${id}`);
+    container.innerHTML='';
+    const cfg = state[id];
+    if(cfg.passage){
+      const pd = document.createElement('div'); pd.className='passage';
+      pd.innerHTML = `<h4>${cfg.passage.title}</h4>` + cfg.passage.text.split('\n\n').map(p=>`<p>${p}</p>`).join('');
+      container.appendChild(pd);
+    }
+    cfg.questions.forEach((q,i)=> container.appendChild(renderQuestion(q,i)));
+    document.getElementById(`feedback-${id}`).textContent='';
+    document.getElementById(`score-${id}`).textContent='Not checked yet';
+    delete scores[id];
+    updateTrail();
+    updateSummary();
+  }
+  function initStop(id){
+    const cfg = STOPS.find(s=>s.id===id);
+    const data = cfg.gen();
+    if(cfg.isComprehension){ state[id] = {passage:data.passage, questions:data.questions}; }
+    else { state[id] = {questions:data}; }
+    renderStop(id);
+  }
+  function checkStop(id){
+    const container = document.getElementById(`qs-${id}`);
+    const qEls = container.querySelectorAll('.question');
+    const questions = state[id].questions;
+    let correctCount=0;
+    qEls.forEach((el,i)=>{
+      const q = questions[i];
+      let userVal;
+      if(q.type==='mcq'){ userVal = el.dataset.selected || ''; }
+      else { userVal = el.querySelector('.answer-input').value; }
+      const isCorrect = checkAnswer(q,userVal);
+      el.classList.remove('correct','incorrect');
+      const fb = el.querySelector('.q-feedback');
+      if(isCorrect){ el.classList.add('correct'); fb.textContent='Correct!'; correctCount++; }
+      else {
+        const answerText = Array.isArray(q.answer) ? q.answer[0] : q.answer;
+        el.classList.add('incorrect');
+        fb.textContent = userVal ? `Not quite — the answer is ${answerText}.` : `You left this blank — the answer is ${answerText}.`;
+      }
+    });
+    scores[id] = {correct:correctCount, total:qEls.length};
+    document.getElementById(`score-${id}`).textContent = `${correctCount} / ${qEls.length} correct`;
+    const banner = document.getElementById(`feedback-${id}`);
+    if(correctCount===qEls.length){
+      banner.textContent = 'All correct! Stamp collected.';
+      const stopEl = document.getElementById(`stop-${id}`);
+      stopEl.classList.add('celebrate');
+      setTimeout(()=> stopEl.classList.remove('celebrate'), 900);
+    } else if(correctCount===0){ banner.textContent = 'Have another go, or try "New questions" for fresh practice.'; }
+    else { banner.textContent = `Good effort — ${qEls.length-correctCount} to review above.`; }
+    updateTrail();
+    updateSummary();
+  }
+  function updateTrail(){
+    Object.keys(STOP_LABELS).forEach(id=>{
+      const dot = document.getElementById(`dot-${id}`);
+      dot.classList.remove('stamped-full','stamped-partial');
+      if(scores[id]){
+        if(scores[id].correct===scores[id].total) dot.classList.add('stamped-full');
+        else dot.classList.add('stamped-partial');
+      }
+    });
+  }
+  function updateSummary(){
+    const ids = Object.keys(STOP_LABELS);
+    let totalCorrect=0, totalQ=0, attempted=0;
+    ids.forEach(id=>{
+      if(scores[id]){ attempted++; totalCorrect += scores[id].correct; totalQ += scores[id].total; }
+    });
+    document.getElementById('summaryScore').textContent = `${totalCorrect} / ${totalQ || 0}`;
+    const starsEarned = ids.filter(id=> scores[id] && scores[id].correct===scores[id].total).length;
+    document.getElementById('summaryStars').textContent = '⭐️'.repeat(starsEarned) + '☆'.repeat(7-starsEarned);
+    document.getElementById('badgePractice').textContent = `${starsEarned}/7`;
+    const textEl = document.getElementById('summaryText');
+    const titleEl = document.getElementById('summaryTitle');
+    if(attempted===0){
+      titleEl.textContent = 'Your progress so far';
+      textEl.textContent = 'Work through each stop above, then press "Check my answers" to collect your stamps.';
+    } else if(attempted < 7){
+      titleEl.textContent = `${attempted} of 7 stops checked`;
+      textEl.textContent = 'Keep going — visit every stop to finish your homework log.';
+    } else {
+      titleEl.textContent = 'All 7 stops complete!';
+      textEl.textContent = 'Amazing work today. Ask a grown-up to sign your certificate below.';
+    }
+    const cert = document.getElementById('certificate');
+    if(attempted===7){
+      cert.classList.add('show');
+      const name = document.getElementById('childName').value.trim() || 'Homework Explorer';
+      document.getElementById('certName').textContent = name;
+      document.getElementById('certScoreText').textContent = `Completed all 7 stops with a score of ${totalCorrect} out of ${totalQ}.`;
+    } else { cert.classList.remove('show'); }
+  }
+  function buildTrail(){
+    const trail = document.getElementById('trail');
+    trail.innerHTML='';
+    Object.entries(STOP_LABELS).forEach(([id,info])=>{
+      const dot = document.createElement('div');
+      dot.className='trail-dot'; dot.id=`dot-${id}`;
+      dot.innerHTML = `<div class="num">${info.num}</div>${info.icon} ${info.name}`;
+      dot.addEventListener('click', ()=>{
+        document.getElementById(`stop-${id}`).scrollIntoView({behavior:'smooth', block:'start'});
+      });
+      trail.appendChild(dot);
+    });
+  }
+
+  /* ---------------- weekly assignments logic: 7 days of homework per subject ---------------- */
+  const MATHS_DAILY_POOL=[scaleReading,partitionFlex,clockQuarter,mulFactFluency,divFactFluency];
+  const ENGLISH_DAILY_POOL=[sentenceDemarcation,exceptionWordSpelling,senseCheck,vocabMCQ];
+  const DAY_LABELS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const QUESTIONS_PER_DAY=20;
+
+  /* Option 2: tutor-typed topics get matched against these keyword maps, drawing on every
+     generator in the whole app (not just the standard gap-focus pool) so a tutor can ask
+     for genuinely any Year 3 topic covered elsewhere in the site. */
+  const MATHS_TOPIC_MAP=[
+    {label:'Place value', keywords:['place value','hundreds','tens and ones','number value','rounding'], fns:[pvDigitValue,pvRoundTen,pvRoundHundred,pvMoreLess,pvCompare]},
+    {label:'Addition & subtraction', keywords:['addition','subtraction','add','subtract','plus','minus'], fns:[addFact,subFact,missingAddend,wordProblemAS]},
+    {label:'Times tables & division', keywords:['times table','times tables','multiplication','multiply','division','divide'], fns:[mulFact,divFact,missingFactor,wordProblemMD,mulFactFluency,divFactFluency]},
+    {label:'Fractions', keywords:['fraction','fractions','half','halves','quarter','quarters','third','thirds'], fns:[unitFrac,nonUnitFrac,equivFracMCQ,wordFrac]},
+    {label:'Reading scales', keywords:['scale','scales','measurement','measuring','ruler','length','mass','volume'], fns:[scaleReading]},
+    {label:'Telling the time', keywords:['time','clock',"o'clock",'minutes','duration'], fns:[clockQuarter]},
+    {label:'Flexible partitioning', keywords:['partition','partitioning','split numbers','number bonds'], fns:[partitionFlex]}
+  ];
+  const ENGLISH_TOPIC_MAP=[
+    {label:'Spelling', keywords:['spelling','spell','exception word','exception words'], fns:[missingLetters,chooseCorrectSpelling,suffixBuild,exceptionWordSpelling]},
+    {label:'Word classes / grammar', keywords:['grammar','word class','word classes','noun','verb','adjective','adverb'], fns:[wordClassMCQ]},
+    {label:'Conjunctions', keywords:['conjunction','conjunctions','joining word','joining words'], fns:[conjunctionMCQ]},
+    {label:'Contractions & apostrophes', keywords:['contraction','contractions','apostrophe','apostrophes'], fns:[contraction]},
+    {label:'Plurals', keywords:['plural','plurals'], fns:[pluralForm]},
+    {label:'Sentence punctuation', keywords:['punctuation','sentence','sentences','demarcation','full stop','capital letter'], fns:[sentenceDemarcation]},
+    {label:'Vocabulary', keywords:['vocabulary','vocab','word meaning','synonym','antonym'], fns:[vocabMCQ]},
+    {label:'Reading sense-checking', keywords:['comprehension','reading','sense','make sense','self-monitoring'], fns:[senseCheck]}
+  ];
+
+  function matchTopics(subject, rawText){
+    const map = subject==='maths' ? MATHS_TOPIC_MAP : ENGLISH_TOPIC_MAP;
+    const tokens = String(rawText||'').split(/,|\n|;|\band\b/i).map(t=>t.trim().toLowerCase()).filter(Boolean);
+    const fns=[]; const labels=[]; const unmatched=[];
+    tokens.forEach(tok=>{
+      let found=null;
+      for(const entry of map){
+        if(entry.keywords.some(k=> tok.includes(k) || k.includes(tok))){ found=entry; break; }
+      }
+      if(found){ if(!labels.includes(found.label)){ labels.push(found.label); fns.push(...found.fns); } }
+      else { unmatched.push(tok); }
+    });
+    return {fns, labels, unmatched};
+  }
+
+  const assignmentState = {
+    maths:{setNumber:1, setsCompleted:0, days:[], mode:'standard', pool:MATHS_DAILY_POOL, customLabel:''},
+    english:{setNumber:1, setsCompleted:0, days:[], mode:'standard', pool:ENGLISH_DAILY_POOL, customLabel:''}
+  };
+
+  function generateDayQuestions(subject){
+    const pool = assignmentState[subject].pool;
+    const chosen = Array.from({length:QUESTIONS_PER_DAY}, ()=> pick(pool));
+    return buildQuestions(chosen);
+  }
+
+  function initHomeworkSet(subject){
+    assignmentState[subject].days = Array.from({length:7}, ()=>({
+      questions: generateDayQuestions(subject), checked:false, correct:0, total:0
+    }));
+    renderHomeworkSet(subject);
+  }
+
+  function renderHomeworkSet(subject){
+    const row = document.getElementById(`assign-days-${subject}`);
+    row.innerHTML='';
+    assignmentState[subject].days.forEach((day,i)=> row.appendChild(renderDayCard(subject,i)));
+    const st = assignmentState[subject];
+    document.getElementById(`assign-set-${subject}`).textContent =
+      st.mode==='custom' ? `Custom Set ${st.setNumber} — ${st.customLabel}` : `Set ${st.setNumber}`;
+    document.getElementById(`assign-newset-${subject}`).disabled = true;
+    document.getElementById(`assign-streak-${subject}`).textContent =
+      `${st.setsCompleted} set${st.setsCompleted===1?'':'s'} completed`;
+  }
+
+  function renderDayCard(subject, dayIndex){
+    const day = assignmentState[subject].days[dayIndex];
+    const card = document.createElement('div');
+    card.className='day-card'; card.dataset.day=dayIndex;
+    const head = document.createElement('div'); head.className='day-card-head';
+    head.innerHTML = `<span class="day-num">Day ${dayIndex+1}</span><span class="day-weekday">${DAY_LABELS[dayIndex]}</span>`;
+    card.appendChild(head);
+    const qs = document.createElement('div'); qs.className='day-qs';
+    day.questions.forEach((q,i)=> qs.appendChild(renderQuestion(q,i)));
+    card.appendChild(qs);
+    const footer = document.createElement('div'); footer.className='day-footer';
+    const checkBtn = document.createElement('button');
+    checkBtn.type='button'; checkBtn.className='btn stop-check day-check'; checkBtn.textContent='Check';
+    checkBtn.addEventListener('click', ()=> checkDay(subject, dayIndex));
+    const status = document.createElement('span'); status.className='day-status'; status.textContent='Not checked';
+    footer.appendChild(checkBtn); footer.appendChild(status);
+    card.appendChild(footer);
+    return card;
+  }
+
+  function checkDay(subject, dayIndex){
+    const row = document.getElementById(`assign-days-${subject}`);
+    const card = row.querySelector(`.day-card[data-day="${dayIndex}"]`);
+    const qEls = card.querySelectorAll('.question');
+    const day = assignmentState[subject].days[dayIndex];
+    let correct=0;
+    qEls.forEach((el,i)=>{
+      const q = day.questions[i];
+      const userVal = q.type==='mcq' ? (el.dataset.selected||'') : el.querySelector('.answer-input').value;
+      const ok = checkAnswer(q,userVal);
+      el.classList.remove('correct','incorrect');
+      const fb = el.querySelector('.q-feedback');
+      if(ok){ el.classList.add('correct'); fb.textContent='Correct!'; correct++; }
+      else {
+        const ans = Array.isArray(q.answer) ? q.answer[0] : q.answer;
+        el.classList.add('incorrect'); fb.textContent = `Answer: ${ans}`;
+      }
+    });
+    day.checked=true; day.correct=correct; day.total=qEls.length;
+    card.classList.toggle('completed', correct===qEls.length);
+    card.querySelector('.day-status').textContent = `${correct}/${qEls.length} correct`;
+    checkAllDaysDone(subject);
+  }
+
+  function checkAllDaysDone(subject){
+    const days = assignmentState[subject].days;
+    const allChecked = days.every(d=> d.checked);
+    document.getElementById(`assign-newset-${subject}`).disabled = !allChecked;
+  }
+
+  function startNewHomeworkSet(subject){
+    assignmentState[subject].setsCompleted++;
+    assignmentState[subject].setNumber++;
+    initHomeworkSet(subject);
+    const block = document.getElementById(`assign-block-${subject}`);
+    block.classList.add('celebrate');
+    setTimeout(()=> block.classList.remove('celebrate'), 900);
+  }
+
+  function setAssignmentMode(subject, mode){
+    document.querySelectorAll(`.mode-btn[data-subject="${subject}"]`).forEach(b=>{
+      b.classList.toggle('active', b.dataset.mode===mode);
+    });
+    const panel = document.getElementById(`custom-panel-${subject}`);
+    if(mode==='custom'){
+      panel.style.display='block';
+    } else {
+      panel.style.display='none';
+      document.getElementById(`custom-feedback-${subject}`).textContent='';
+      assignmentState[subject].mode='standard';
+      assignmentState[subject].pool = subject==='maths' ? MATHS_DAILY_POOL : ENGLISH_DAILY_POOL;
+      assignmentState[subject].customLabel='';
+      assignmentState[subject].setNumber=1;
+      assignmentState[subject].setsCompleted=0;
+      initHomeworkSet(subject);
+    }
+  }
+
+  function generateCustomWeek(subject){
+    const input = document.getElementById(`custom-input-${subject}`);
+    const feedback = document.getElementById(`custom-feedback-${subject}`);
+    const result = matchTopics(subject, input.value);
+    if(result.fns.length===0){
+      feedback.className='topic-feedback topic-error';
+      feedback.textContent = result.unmatched.length
+        ? `No recognised topics in "${result.unmatched.join('", "')}". Try words from the hint above.`
+        : 'Type at least one topic, then press "Generate custom week".';
+      return;
+    }
+    assignmentState[subject].pool = result.fns;
+    assignmentState[subject].mode = 'custom';
+    assignmentState[subject].customLabel = result.labels.join(', ');
+    assignmentState[subject].setNumber = 1;
+    assignmentState[subject].setsCompleted = 0;
+    initHomeworkSet(subject);
+    feedback.className='topic-feedback topic-matched';
+    feedback.textContent = `Generating on: ${result.labels.join(', ')}.` +
+      (result.unmatched.length ? ` Not recognised: "${result.unmatched.join('", "')}".` : '');
+  }
+
+  /* ---------------- Spelling Practice sub-tab: 20 words/day, tutor can override any day ---------------- */
+  const SPELLING_QUESTIONS_PER_DAY = 20;
+  const SPELLING_WORD_BANK = [
+    {word:'because', blank:'be_a_se'}, {word:'different', blank:'dif_ere_t'},
+    {word:'favourite', blank:'fav_ur_te'}, {word:'actually', blank:'ac_ual_y'},
+    {word:'separate', blank:'sep_ra_e'}, {word:'remember', blank:'rem_mb_r'},
+    {word:'ordinary', blank:'ord_na_y'}, {word:'material', blank:'mat_ri_l'},
+    {word:'group', blank:'gr__p'}, {word:'century', blank:'cent_r_'},
+    {word:'everybody', blank:'ever_bo_y'}, {word:'beautiful', blank:'bea_tif_l'},
+    {word:'children', blank:'ch_ldr_n'}, {word:'climb', blank:'cl_m_'},
+    {word:'people', blank:'pe_pl_'}, {word:'clothes', blank:'cl_th_s'},
+    {word:'improve', blank:'impr_v_'}, {word:'Wednesday', blank:'We_ne_day'},
+    {word:'February', blank:'Febr_a_y'}, {word:'minute', blank:'min_t_'},
+    {word:'special', blank:'sp_c_al'}, {word:'disappear', blank:'dis_pp_ar'},
+    {word:'therefore', blank:'ther_f_re'}, {word:'suppose', blank:'su_p_se'},
+    {word:'famous', blank:'fam_u_'}, {word:'naughty', blank:'na_ght_'},
+    {word:'early', blank:'ea_l_'}, {word:'heard', blank:'he_r_'},
+    {word:'eight', blank:'ei_h_'}, {word:'straight', blank:'str_igh_'},
+    {word:'caught', blank:'ca_gh_'}, {word:'enough', blank:'en_ug_'}
+  ];
+
+  function autoBlank(word){
+    const w = String(word).trim();
+    if(w.length<=2) return w;
+    const chars = w.split('');
+    for(let i=1;i<chars.length-1;i++){ if(i%2===1) chars[i]='_'; }
+    return chars.join('');
+  }
+  function pickSpellingWords(count){
+    const pool = shuffle(SPELLING_WORD_BANK);
+    const out=[];
+    for(let i=0;i<count;i++){ out.push(pool[i % pool.length]); }
+    return out;
+  }
+  function buildSpellingQuestions(wordEntries){
+    return wordEntries.map(entry=>({
+      type:'input',
+      prompt:`Fill in the missing letters: <strong>${entry.blank}</strong>`,
+      answer:entry.word,
+      explanation:`The word is "${entry.word}".`
+    }));
+  }
+  function freshSpellingDay(){
+    const words = pickSpellingWords(SPELLING_QUESTIONS_PER_DAY);
+    return {words, questions:buildSpellingQuestions(words), checked:false, correct:0, total:0, custom:false};
+  }
+
+  const spellingState = { setNumber:1, setsCompleted:0, days:[] };
+
+  function initSpellingSet(){
+    spellingState.days = Array.from({length:7}, ()=> freshSpellingDay());
+    renderSpellingSet();
+  }
+  function renderSpellingSet(){
+    const row = document.getElementById('assign-days-spelling');
+    row.innerHTML='';
+    spellingState.days.forEach((day,i)=> row.appendChild(renderSpellingDayCard(i)));
+    document.getElementById('assign-set-spelling').textContent = `Set ${spellingState.setNumber}`;
+    document.getElementById('assign-newset-spelling').disabled = true;
+    document.getElementById('assign-streak-spelling').textContent =
+      `${spellingState.setsCompleted} set${spellingState.setsCompleted===1?'':'s'} completed`;
+  }
+  function renderSpellingDayCard(dayIndex){
+    const day = spellingState.days[dayIndex];
+    const card = document.createElement('div');
+    card.className = 'day-card' + (day.custom ? ' custom-day' : '') + (day.checked && day.correct===day.total ? ' completed' : '');
+    card.dataset.day = dayIndex;
+
+    const head = document.createElement('div'); head.className='day-card-head';
+    head.innerHTML = `<span class="day-num">Day ${dayIndex+1}</span><span class="day-weekday">${DAY_LABELS[dayIndex]}</span>`;
+    card.appendChild(head);
+
+    const customToggle = document.createElement('button');
+    customToggle.type='button'; customToggle.className='btn day-customise-btn';
+    customToggle.textContent = day.custom ? 'Edit custom words' : 'Set custom words';
+    customToggle.addEventListener('click', ()=> toggleSpellingCustomPanel(dayIndex));
+    card.appendChild(customToggle);
+
+    const customPanel = document.createElement('div');
+    customPanel.className='day-custom-panel'; customPanel.id=`spelling-custom-panel-${dayIndex}`; customPanel.style.display='none';
+    const textarea = document.createElement('textarea');
+    textarea.id = `spelling-custom-input-${dayIndex}`;
+    textarea.placeholder = 'Type up to 25 words, separated by commas or new lines';
+    textarea.value = day.custom ? day.words.map(w=>w.word).join(', ') : '';
+    customPanel.appendChild(textarea);
+    const actions = document.createElement('div'); actions.className='day-custom-actions';
+    const useBtn = document.createElement('button');
+    useBtn.type='button'; useBtn.className='btn btn-sun'; useBtn.textContent='Use these words';
+    useBtn.addEventListener('click', ()=> applyCustomSpellingWords(dayIndex));
+    actions.appendChild(useBtn);
+    if(day.custom){
+      const resetBtn = document.createElement('button');
+      resetBtn.type='button'; resetBtn.className='btn day-reset-btn'; resetBtn.textContent='Reset to auto words';
+      resetBtn.addEventListener('click', ()=> resetSpellingDay(dayIndex));
+      actions.appendChild(resetBtn);
+    }
+    customPanel.appendChild(actions);
+    card.appendChild(customPanel);
+
+    const qs = document.createElement('div'); qs.className='day-qs';
+    day.questions.forEach((q,i)=> qs.appendChild(renderQuestion(q,i)));
+    card.appendChild(qs);
+
+    const footer = document.createElement('div'); footer.className='day-footer';
+    const checkBtn = document.createElement('button');
+    checkBtn.type='button'; checkBtn.className='btn stop-check day-check'; checkBtn.textContent='Check';
+    checkBtn.addEventListener('click', ()=> checkSpellingDay(dayIndex));
+    const status = document.createElement('span'); status.className='day-status';
+    status.textContent = day.checked ? `${day.correct}/${day.total} correct` : 'Not checked';
+    footer.appendChild(checkBtn); footer.appendChild(status);
+    card.appendChild(footer);
+
+    return card;
+  }
+  function toggleSpellingCustomPanel(dayIndex){
+    const panel = document.getElementById(`spelling-custom-panel-${dayIndex}`);
+    panel.style.display = panel.style.display==='none' ? 'block' : 'none';
+  }
+  function refreshSpellingDay(dayIndex){
+    const row = document.getElementById('assign-days-spelling');
+    const oldCard = row.querySelector(`.day-card[data-day="${dayIndex}"]`);
+    const newCard = renderSpellingDayCard(dayIndex);
+    row.replaceChild(newCard, oldCard);
+    checkAllSpellingDaysDone();
+  }
+  function applyCustomSpellingWords(dayIndex){
+    const textarea = document.getElementById(`spelling-custom-input-${dayIndex}`);
+    const words = String(textarea.value||'').split(/[,;\n]/).map(w=>w.trim()).filter(Boolean).slice(0,25);
+    if(words.length===0){ return; }
+    const wordEntries = words.map(w=>({word:w, blank:autoBlank(w)}));
+    spellingState.days[dayIndex] = {
+      words:wordEntries, questions:buildSpellingQuestions(wordEntries),
+      checked:false, correct:0, total:0, custom:true
+    };
+    refreshSpellingDay(dayIndex);
+  }
+  function resetSpellingDay(dayIndex){
+    spellingState.days[dayIndex] = freshSpellingDay();
+    refreshSpellingDay(dayIndex);
+  }
+  function checkSpellingDay(dayIndex){
+    const row = document.getElementById('assign-days-spelling');
+    const card = row.querySelector(`.day-card[data-day="${dayIndex}"]`);
+    const qEls = card.querySelectorAll('.question');
+    const day = spellingState.days[dayIndex];
+    let correct=0;
+    qEls.forEach((el,i)=>{
+      const q = day.questions[i];
+      const userVal = el.querySelector('.answer-input').value;
+      const ok = checkAnswer(q,userVal);
+      el.classList.remove('correct','incorrect');
+      const fb = el.querySelector('.q-feedback');
+      if(ok){ el.classList.add('correct'); fb.textContent='Correct!'; correct++; }
+      else { el.classList.add('incorrect'); fb.textContent = `Answer: ${q.answer}`; }
+    });
+    day.checked=true; day.correct=correct; day.total=qEls.length;
+    card.classList.toggle('completed', correct===qEls.length);
+    card.querySelector('.day-status').textContent = `${correct}/${qEls.length} correct`;
+    checkAllSpellingDaysDone();
+  }
+  function checkAllSpellingDaysDone(){
+    const allChecked = spellingState.days.every(d=> d.checked);
+    document.getElementById('assign-newset-spelling').disabled = !allChecked;
+  }
+  function startNewSpellingSet(){
+    spellingState.setsCompleted++;
+    spellingState.setNumber++;
+    initSpellingSet();
+    const block = document.getElementById('assign-block-spelling');
+    block.classList.add('celebrate');
+    setTimeout(()=> block.classList.remove('celebrate'), 900);
+  }
+
+  /* ---------------- tabs ---------------- */
+  function wireTabs(){
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        tabs.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+    const subtabs = document.querySelectorAll('.subtab-btn');
+    subtabs.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        subtabs.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.subtab-panel').forEach(p=>p.classList.remove('active'));
+        document.getElementById(btn.dataset.subtab).classList.add('active');
+      });
+    });
+  }
+
+  /* ---------------- wire buttons ---------------- */
+  function wireButtons(){
+    document.querySelectorAll('.stop-check').forEach(btn=>{
+      btn.addEventListener('click', ()=> checkStop(btn.dataset.stop));
+    });
+    document.querySelectorAll('.stop-new').forEach(btn=>{
+      btn.addEventListener('click', ()=> initStop(btn.dataset.stop));
+    });
+    document.getElementById('checkAllBtn').addEventListener('click', ()=>{
+      Object.keys(STOP_LABELS).forEach(id=> checkStop(id));
+      document.getElementById('summaryBox').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      Object.keys(STOP_LABELS).forEach(id=> initStop(id));
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+    document.getElementById('childName').addEventListener('input', updateSummary);
+
+    document.getElementById('assign-newset-maths').addEventListener('click', ()=> startNewHomeworkSet('maths'));
+    document.getElementById('assign-newset-english').addEventListener('click', ()=> startNewHomeworkSet('english'));
+    document.getElementById('assign-newset-spelling').addEventListener('click', ()=> startNewSpellingSet());
+
+    document.querySelectorAll('.mode-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=> setAssignmentMode(btn.dataset.subject, btn.dataset.mode));
+    });
+    document.getElementById('custom-generate-maths').addEventListener('click', ()=> generateCustomWeek('maths'));
+    document.getElementById('custom-generate-english').addEventListener('click', ()=> generateCustomWeek('english'));
+    document.getElementById('custom-input-maths').addEventListener('keydown', (e)=>{
+      if(e.key==='Enter'){ e.preventDefault(); generateCustomWeek('maths'); }
+    });
+    document.getElementById('custom-input-english').addEventListener('keydown', (e)=>{
+      if(e.key==='Enter'){ e.preventDefault(); generateCustomWeek('english'); }
+    });
+  }
+
+  /* ---------------- init ---------------- */
+  function init(){
+    buildTrail();
+    wireTabs();
+    wireButtons();
+    Object.keys(STOP_LABELS).forEach(id=> initStop(id));
+    initHomeworkSet('maths');
+    initHomeworkSet('english');
+    initSpellingSet();
+    const dateInput = document.getElementById('todayDate');
+    dateInput.value = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+    updateSummary();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>
+
